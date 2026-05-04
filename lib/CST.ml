@@ -12,26 +12,22 @@ type imm_tok_pat_589b0f8 = Token.t (* pattern "[^\"\\n\\\\\\$]+" *)
 
 type pat_441cd81 = Token.t (* pattern [A-Z0-9]+ *)
 
-type pat_stop =
-  Token.t (* pattern [sS][tT][oO][pP][sS][iI][gG][nN][aA][lL] *)
+type pat_shell = Token.t (* pattern [sS][hH][eE][lL][lL] *)
 
-type pat_main =
-  Token.t (* pattern [mM][aA][iI][nN][tT][aA][iI][nN][eE][rR] *)
-
-type variable = Token.t (* pattern [a-zA-Z_][a-zA-Z0-9_]* *)
+type pat_label = Token.t (* pattern [lL][aA][bB][eE][lL] *)
 
 type imm_tok_pat_441cd81 = Token.t (* pattern [A-Z0-9]+ *)
 
 type imm_tok_pat_8713919 = Token.t (* pattern [^\}]+ *)
 
-type pat_label = Token.t (* pattern [lL][aA][bB][eE][lL] *)
-
 type pat_heal =
   Token.t (* pattern [hH][eE][aA][lL][tT][hH][cC][hH][eE][cC][kK] *)
 
-type pat_run = Token.t (* pattern [rR][uU][nN] *)
+type pat_from = Token.t (* pattern [fF][rR][oO][mM] *)
 
-type pat_work = Token.t (* pattern [wW][oO][rR][kK][dD][iI][rR] *)
+type pat_onbu = Token.t (* pattern [oO][nN][bB][uU][iI][lL][dD] *)
+
+type pat_volume = Token.t (* pattern [vV][oO][lL][uU][mM][eE] *)
 
 type pat_4de4cb9 = Token.t (* pattern [a-zA-Z0-9_]+ *)
 
@@ -39,11 +35,9 @@ type pat_arg = Token.t (* pattern [aA][rR][gG] *)
 
 type imm_tok_pat_d2727a0 = Token.t (* pattern [a-zA-Z0-9:]+ *)
 
-type pat_4128122 = Token.t (* pattern [-a-zA-Z0-9\._]+ *)
+type pat_2b6adbc = Token.t (* pattern [a-zA-Z_][a-zA-Z0-9_]* *)
 
-type single_quoted_escape_sequence = Token.t
-
-type pat_from = Token.t (* pattern [fF][rR][oO][mM] *)
+type pat_f8ab07f = Token.t (* pattern [^\\\[\n#\s,=-][^\\\n<]* *)
 
 type pat_eda9032 = Token.t (* pattern \\[^\n,=-] *)
 
@@ -51,39 +45,43 @@ type imm_tok_pat_0c7fc22 = Token.t (* pattern [^\s\$]+ *)
 
 type imm_tok_pat_9f6bbb9 = Token.t (* pattern "[^\\s\\n\\\"'\\\\\\$]+" *)
 
-type pat_2b6adbc = Token.t (* pattern [a-zA-Z_][a-zA-Z0-9_]* *)
+type pat_0851d06 = Token.t (* pattern <[^-\s\$<] *)
+
+type semgrep_metavariable = Token.t (* pattern \$[A-Z_][A-Z_0-9]* *)
 
 type pat_4a2f38a =
   Token.t (* pattern [cC][rR][oO][sS][sS]_[bB][uU][iI][lL][dD][a-zA-Z_]* *)
 
-type pat_0851d06 = Token.t (* pattern <[^-\s\$<] *)
+type pat_05444c2 = Token.t (* pattern ([a-zA-Z][-A-Za-z0-9_]*|[0-9]+) *)
 
 type pat_e0f3805 = Token.t (* pattern \d+(-\d+)? *)
 
-type pat_user = Token.t (* pattern [uU][sS][eE][rR] *)
+type pat_stop =
+  Token.t (* pattern [sS][tT][oO][pP][sS][iI][gG][nN][aA][lL] *)
 
 type imm_tok_at = Token.t (* "@" *)
 
-type pat_05444c2 = Token.t (* pattern ([a-zA-Z][-A-Za-z0-9_]*|[0-9]+) *)
-
 type imm_tok_pat_f43f746 = Token.t (* pattern [a-z][-a-z]* *)
+
+type single_quoted_escape_sequence = Token.t
 
 type pat_9873c86 = Token.t (* pattern [^-\s\$<] *)
 
-type pat_f8ab07f = Token.t (* pattern [^\\\[\n#\s,=-][^\\\n<]* *)
+type pat_f266d6a = Token.t (* pattern [-a-zA-Z0-9\._:]+ *)
 
 type heredoc_end = Token.t
 
 type pat_env = Token.t (* pattern [eE][nN][vV] *)
 
-type pat_onbu = Token.t (* pattern [oO][nN][bB][uU][iI][lL][dD] *)
+type pat_main =
+  Token.t (* pattern [mM][aA][iI][nN][tT][aA][iI][nN][eE][rR] *)
 
 type double_quoted_escape_sequence = Token.t
 
 type imm_tok_pat_7642c4f =
   Token.t (* pattern ([a-zA-Z][-a-zA-Z0-9_]*|[0-9]+) *)
 
-type pat_shell = Token.t (* pattern [sS][hH][eE][lL][lL] *)
+type pat_run = Token.t (* pattern [rR][uU][nN] *)
 
 type pat_as = Token.t (* pattern [aA][sS] *)
 
@@ -91,9 +89,9 @@ type imm_tok_dollar = Token.t (* "$" *)
 
 type imm_tok_pat_bcfc287 = Token.t (* pattern [^@\s\$]+ *)
 
-type semgrep_metavariable = Token.t (* pattern \$[A-Z_][A-Z_0-9]* *)
+type variable = Token.t (* pattern [a-zA-Z_][a-zA-Z0-9_]* *)
 
-type pat_volume = Token.t (* pattern [vV][oO][lL][uU][mM][eE] *)
+type pat_user = Token.t (* pattern [uU][sS][eE][rR] *)
 
 type imm_tok_rcurl = Token.t (* "}" *)
 
@@ -108,6 +106,8 @@ type pat_a667757 = Token.t (* pattern <[^<] *)
 type imm_tok_pat_f46f69d = Token.t (* pattern [^\s=,]+ *)
 
 type pat_8165e5f = Token.t (* pattern [^@:\s\$-] *)
+
+type pat_work = Token.t (* pattern [wW][oO][rR][kK][dD][iI][rR] *)
 
 type non_newline_whitespace = Token.t (* pattern [\t ]+ *)
 
@@ -158,6 +158,8 @@ type imm_tok_mount = Token.t (* "mount" *)
 type pat_9a14b5c = Token.t (* pattern [-a-zA-Z0-9_]+ *)
 
 type env_key = pat_2b6adbc
+
+type label_key = pat_f266d6a
 
 type expose_port = [
     `Semg_ellips of Token.t (* "..." *)
@@ -275,12 +277,20 @@ type expose_instruction = (
 
 type immediate_expansion = imm_expansion
 
+type shell_instruction = (pat_shell * json_string_array)
+
 type anon_choice_json_str_array_0106ace = [
     `Json_str_array of json_string_array
   | `Shell_cmd of shell_command
 ]
 
-type shell_instruction = (pat_shell * json_string_array)
+type unquoted_string =
+  [
+      `Imm_tok_pat_9f6bbb9 of imm_tok_pat_9f6bbb9
+    | `Imm_tok_bsla of imm_tok_bslashspace (*tok*)
+    | `Imme_expa of immediate_expansion
+  ]
+    list (* one or more *)
 
 type image_alias = (
     [ `Pat_9a14b5c of pat_9a14b5c | `Expa of expansion ]
@@ -312,6 +322,15 @@ type double_quoted_string = (
   * Token.t (* "\"" *)
 )
 
+type stopsignal_value = (
+    [ `Pat_441cd81 of pat_441cd81 | `Expa of expansion ]
+  * [
+        `Imm_tok_pat_441cd81 of imm_tok_pat_441cd81
+      | `Imme_expa of immediate_expansion
+    ]
+      list (* zero or more *)
+)
+
 type immediate_user_name_or_group_fragment = [
     `Imm_tok_pat_7642c4f of imm_tok_pat_7642c4f
   | `Imme_expa of immediate_expansion
@@ -335,23 +354,6 @@ type image_tag = (
       list (* one or more *)
 )
 
-type unquoted_string =
-  [
-      `Imm_tok_pat_9f6bbb9 of imm_tok_pat_9f6bbb9
-    | `Imm_tok_bsla of imm_tok_bslashspace (*tok*)
-    | `Imme_expa of immediate_expansion
-  ]
-    list (* one or more *)
-
-type stopsignal_value = (
-    [ `Pat_441cd81 of pat_441cd81 | `Expa of expansion ]
-  * [
-        `Imm_tok_pat_441cd81 of imm_tok_pat_441cd81
-      | `Imme_expa of immediate_expansion
-    ]
-      list (* zero or more *)
-)
-
 type anon_choice_imm_tok_pat_0c7fc22_ac8c0f1 = [
     `Imm_tok_pat_0c7fc22 of imm_tok_pat_0c7fc22
   | `Imme_expa of immediate_expansion
@@ -368,23 +370,43 @@ type run_instruction = (
 
 type cmd_instruction = (pat_cmd * anon_choice_json_str_array_0106ace)
 
-type user_name_or_group = (
-    [ `Pat_05444c2 of pat_05444c2 | `Expa of expansion ]
-  * immediate_user_name_or_group_fragment list (* zero or more *)
-)
-
-type immediate_user_name_or_group =
-  immediate_user_name_or_group_fragment list (* one or more *)
-
-type image_spec = (image_name * image_tag option * image_digest option)
-
 type anon_choice_double_quoted_str_6156383 = [
     `Double_quoted_str of double_quoted_string
   | `Single_quoted_str of single_quoted_string
   | `Unqu_str of unquoted_string
 ]
 
+type spaced_label_pair = (
+    label_key
+  * imm_tok_pat_3d340f6
+  * [
+        `Semg_meta of semgrep_metavariable (*tok*)
+      | `Double_quoted_str of double_quoted_string
+      | `Single_quoted_str of single_quoted_string
+      | `Unqu_str of unquoted_string
+    ]
+)
+
 type stopsignal_instruction = (pat_stop * stopsignal_value)
+
+type immediate_user_name_or_group =
+  immediate_user_name_or_group_fragment list (* one or more *)
+
+type user_name_or_group = (
+    [ `Pat_05444c2 of pat_05444c2 | `Expa of expansion ]
+  * immediate_user_name_or_group_fragment list (* zero or more *)
+)
+
+type image_spec = (image_name * image_tag option * image_digest option)
+
+type path = (
+    [
+        `Pat_9873c86 of pat_9873c86
+      | `Pat_a667757 of pat_a667757
+      | `Expa of expansion
+    ]
+  * anon_choice_imm_tok_pat_0c7fc22_ac8c0f1 list (* zero or more *)
+)
 
 type path_with_heredoc = [
     `Here_marker of heredoc_marker (*tok*)
@@ -397,15 +419,6 @@ type path_with_heredoc = [
       * anon_choice_imm_tok_pat_0c7fc22_ac8c0f1 list (* zero or more *)
     )
 ]
-
-type path = (
-    [
-        `Pat_9873c86 of pat_9873c86
-      | `Pat_a667757 of pat_a667757
-      | `Expa of expansion
-    ]
-  * anon_choice_imm_tok_pat_0c7fc22_ac8c0f1 list (* zero or more *)
-)
 
 type healthcheck_instruction = (
     pat_heal
@@ -421,6 +434,42 @@ type healthcheck_instruction = (
     ]
 )
 
+type label_pair = [
+    `Semg_ellips of Token.t (* "..." *)
+  | `Choice_semg_meta_imm_tok_eq_choice_double_quoted_str of (
+        [
+            `Semg_meta of semgrep_metavariable (*tok*)
+          | `Pat_f266d6a of label_key
+          | `Double_quoted_str of double_quoted_string
+          | `Single_quoted_str of single_quoted_string
+        ]
+      * imm_tok_eq (*tok*)
+      * anon_choice_double_quoted_str_6156383
+    )
+]
+
+type env_pair = [
+    `Semg_ellips of Token.t (* "..." *)
+  | `Env_key_imm_tok_eq_opt_choice_double_quoted_str of (
+        env_key
+      * imm_tok_eq (*tok*)
+      * anon_choice_double_quoted_str_6156383 option
+    )
+]
+
+type spaced_env_pair = (
+    env_key * imm_tok_pat_3d340f6 * anon_choice_double_quoted_str_6156383
+)
+
+type arg_instruction = (
+    pat_arg
+  * [
+        `Semg_meta of semgrep_metavariable (*tok*)
+      | `Pat_4de4cb9 of pat_4de4cb9
+    ]
+  * (imm_tok_eq (*tok*) * anon_choice_double_quoted_str_6156383) option
+)
+
 type user_instruction = (
     pat_user
   * user_name_or_group
@@ -434,41 +483,18 @@ type from_instruction = (
   * (pat_as * image_alias) option
 )
 
-type label_pair = [
-    `Semg_ellips of Token.t (* "..." *)
-  | `Choice_semg_meta_imm_tok_eq_choice_double_quoted_str of (
-        [
-            `Semg_meta of semgrep_metavariable (*tok*)
-          | `Pat_4128122 of pat_4128122
-          | `Double_quoted_str of double_quoted_string
-          | `Single_quoted_str of single_quoted_string
-        ]
-      * imm_tok_eq (*tok*)
-      * anon_choice_double_quoted_str_6156383
-    )
-]
-
-type spaced_env_pair = (
-    env_key * imm_tok_pat_3d340f6 * anon_choice_double_quoted_str_6156383
-)
-
-type env_pair = [
-    `Semg_ellips of Token.t (* "..." *)
-  | `Env_key_imm_tok_eq_opt_choice_double_quoted_str of (
-        env_key
-      * imm_tok_eq (*tok*)
-      * anon_choice_double_quoted_str_6156383 option
-    )
-]
-
-type arg_instruction = (
-    pat_arg
+type volume_instruction = (
+    pat_volume
   * [
-        `Semg_meta of semgrep_metavariable (*tok*)
-      | `Pat_4de4cb9 of pat_4de4cb9
+        `Json_str_array of json_string_array
+      | `Path_rep_non_nl_whit_path of (
+            path
+          * (non_newline_whitespace (*tok*) * path) list (* zero or more *)
+        )
     ]
-  * (imm_tok_eq (*tok*) * anon_choice_double_quoted_str_6156383) option
 )
+
+type workdir_instruction = (pat_work * path)
 
 type copy_instruction = (
     pat_copy
@@ -488,20 +514,13 @@ type add_instruction = (
   * heredoc_block list (* zero or more *)
 )
 
-type volume_instruction = (
-    pat_volume
+type label_instruction = (
+    pat_label
   * [
-        `Json_str_array of json_string_array
-      | `Path_rep_non_nl_whit_path of (
-            path
-          * (non_newline_whitespace (*tok*) * path) list (* zero or more *)
-        )
+        `Rep1_label_pair of label_pair list (* one or more *)
+      | `Spaced_label_pair of spaced_label_pair
     ]
 )
-
-type workdir_instruction = (pat_work * path)
-
-type label_instruction = (pat_label * label_pair list (* one or more *))
 
 type env_instruction = (
     pat_env
@@ -542,14 +561,14 @@ and onbuild_instruction = (pat_onbu * instruction)
 type source_file = (instruction * Token.t (* "\n" *)) list (* zero or more *)
 
 type comment (* inlined *) =
-  Token.t (* pattern #[^\\\n]*(?:\\.[^\\\n]*
+  Token.t (* pattern #[^\\\n]*(?:\\.[^\\\n]*\
   )* *)
-
-type line_continuation (* inlined *) = Token.t (* pattern \\[ \t]*\n *)
 
 type error_sentinel (* inlined *) = Token.t
 
 type semgrep_ellipsis (* inlined *) = Token.t (* "..." *)
+
+type line_continuation (* inlined *) = Token.t (* pattern \\[ \t]*\n *)
 
 type required_line_continuation (* inlined *) = Token.t (* "\\\n" *)
 

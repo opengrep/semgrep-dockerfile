@@ -64,7 +64,13 @@ module.exports = grammar({
       ),
 
     label_instruction: ($) =>
-      seq(alias(/[lL][aA][bB][eE][lL]/, "LABEL"), repeat1($.label_pair)),
+      seq(
+        alias(/[lL][aA][bB][eE][lL]/, "LABEL"),
+        choice(
+          repeat1($.label_pair),
+          alias($._spaced_label_pair, $.label_pair)
+        )
+      ),
 
     expose_instruction: ($) =>
       seq(
@@ -292,11 +298,26 @@ module.exports = grammar({
     label_pair: ($) =>
       seq(
         field("key", choice(
-          alias(/[-a-zA-Z0-9\._]+/, $.unquoted_string),
+          $._label_key,
           $.double_quoted_string,
           $.single_quoted_string
         )),
         token.immediate("="),
+        field("value",
+              choice(
+                $.double_quoted_string,
+                $.single_quoted_string,
+                $.unquoted_string
+              ))
+      ),
+
+    _label_key: ($) =>
+      alias(/[-a-zA-Z0-9\._:]+/, $.unquoted_string),
+
+    _spaced_label_pair: ($) =>
+      seq(
+        field("key", alias(/[-a-zA-Z0-9\._:]+/, $.unquoted_string)),
+        token.immediate(/\s+/),
         field("value",
               choice(
                 $.double_quoted_string,

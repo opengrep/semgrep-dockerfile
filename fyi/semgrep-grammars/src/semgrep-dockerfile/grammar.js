@@ -71,7 +71,7 @@ module.exports = grammar(base_grammar, {
           "key",
           choice(
             $.semgrep_metavariable,
-            alias(/[-a-zA-Z0-9\._]+/, $.unquoted_string),
+            alias(/[-a-zA-Z0-9\._:]+/, $.unquoted_string),
             $.double_quoted_string,
             $.single_quoted_string
           )
@@ -86,6 +86,22 @@ module.exports = grammar(base_grammar, {
           ))
       )
     ),
+
+    // override: allow semgrep metavariable as value in legacy space-separated syntax
+    _spaced_label_pair: ($) =>
+      seq(
+        field("key", alias(/[-a-zA-Z0-9\._:]+/, $.unquoted_string)),
+        token.immediate(/\s+/),
+        field(
+          "value",
+          choice(
+            $.semgrep_metavariable,
+            $.double_quoted_string,
+            $.single_quoted_string,
+            $.unquoted_string
+          )
+        )
+      ),
 
     // TODO: find a way to support metavariables as env keys.
     env_pair: ($, previous) => choice(
