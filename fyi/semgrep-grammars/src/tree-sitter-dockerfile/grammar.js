@@ -282,13 +282,42 @@ module.exports = grammar({
       seq(
         field("name", $._env_key),
         token.immediate(/\s+/),
-        field("value",
-              choice(
-                $.double_quoted_string,
-                $.single_quoted_string,
-                $.unquoted_string
-              ))
+        field("value", $.env_continuation_value)
       ),
+
+    // Named rule (no underscore) so the OCaml binding generator produces a
+    // proper CST type. Handles both the single-line form and the multiline
+    // form where the value spans several lines via backslash continuations.
+    env_continuation_value: ($) =>
+      choice(
+        // Single-line: one of the standard string types (token.immediate ok here)
+        $.double_quoted_string,
+        $.single_quoted_string,
+        $.unquoted_string,
+        // Multiline: optional first-line fragment + one or more continuation lines
+        seq(
+          optional(choice(
+            $.double_quoted_string,
+            $.single_quoted_string,
+            $.unquoted_string
+          )),
+          repeat1(seq(
+            alias($.required_line_continuation, $.line_continuation),
+            optional($.env_value_element)
+          ))
+        )
+      ),
+
+    // Non-immediate tokens so extras (leading whitespace on continuation lines)
+    // are consumed before each fragment. Used inside env_continuation_value.
+    env_value_element: ($) =>
+      repeat1(choice(
+        $.double_quoted_string,
+        $.single_quoted_string,
+        /[^\s\n\"'\\\$]+/,
+        "\\ ",
+        $.expansion
+      )),
 
     _env_key: ($) =>
       alias(/[a-zA-Z_][a-zA-Z0-9_]*/, $.unquoted_string),
