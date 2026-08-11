@@ -286,6 +286,48 @@ static bool json_scan_element(json_scanner *s) {
     return false;
 }
 
+// Consumes the closing ']' and checks that nothing but the end of the
+// argument follows it. Docker JSON-parses the argument as a whole, so an
+// array trailed by anything else -- 'RUN ["a"] && echo b' -- is a shell
+// command rather than the exec form.
+static bool json_at_end_of_argument(json_scanner *s) {
+    // the ']' itself
+    if (!json_advance(s))
+        return false;
+
+    for (;;) {
+        switch (s->lexer->lookahead) {
+        case '\0':
+        case '\n':
+            return true;
+
+        case ' ':
+        case '\t':
+        case '\r':
+            if (!json_advance(s))
+                return false;
+            break;
+
+        case '\\':
+            // A line continuation keeps us in the same argument.
+            if (!json_advance(s))
+                return false;
+            while (s->lexer->lookahead == ' ' || s->lexer->lookahead == '\t') {
+                if (!json_advance(s))
+                    return false;
+            }
+            if (s->lexer->lookahead != '\n')
+                return false;
+            if (!json_advance(s))
+                return false;
+            break;
+
+        default:
+            return false;
+        }
+    }
+}
+
 // Called with the lookahead positioned on the opening '['.
 static bool scan_json_array_open(TSLexer *lexer) {
     lexer->advance(lexer, false);
@@ -318,6 +360,9 @@ static bool scan_json_array_open(TSLexer *lexer) {
         if (lexer->lookahead != ']')
             return false;
     }
+
+    if (!json_at_end_of_argument(&s))
+        return false;
 
     lexer->result_symbol = JSON_ARRAY_OPEN;
     return true;
