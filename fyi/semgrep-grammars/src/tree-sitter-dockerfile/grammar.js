@@ -7,6 +7,10 @@ module.exports = grammar({
     $.heredoc_line,
     $.heredoc_end,
     $.heredoc_nl,
+    // The '[' that opens an exec-form array. It's an external token because
+    // telling it apart from the '[' of a shell command needs more lookahead
+    // than a regex can express; see scanner.c.
+    $.json_array_open,
     $.error_sentinel,
   ],
 
@@ -454,7 +458,7 @@ module.exports = grammar({
         //
         seq($.heredoc_marker, /[ \t]*/),
         /[,=-]/,
-        /[^\\\[\n#\s,=-][^\\\n<]*/,
+        /[^\\\n#\s,=-][^\\\n<]*/,
         /\\[^\n,=-]/,
         /<[^<]/,
       )
@@ -465,7 +469,7 @@ module.exports = grammar({
 
     json_string_array: ($) =>
       seq(
-        "[",
+        alias($.json_array_open, "["),
         optional(
           seq($.json_string, repeat(seq(",", $.json_string)))
         ),

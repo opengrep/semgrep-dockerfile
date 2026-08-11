@@ -22,14 +22,14 @@ let blank (env : env) () =
 let map_imm_tok_pat_3d340f6 (env : env) (tok : CST.imm_tok_pat_3d340f6) =
   (* pattern \s+ *) token env tok
 
-let map_pat_0851d06 (env : env) (tok : CST.pat_0851d06) =
-  (* pattern <[^-\s\$<] *) token env tok
+let map_pat_05444c2 (env : env) (tok : CST.pat_05444c2) =
+  (* pattern ([a-zA-Z][-A-Za-z0-9_]*|[0-9]+) *) token env tok
 
-let map_pat_main (env : env) (tok : CST.pat_main) =
-  (* pattern [mM][aA][iI][nN][tT][aA][iI][nN][eE][rR] *) token env tok
+let map_pat_label (env : env) (tok : CST.pat_label) =
+  (* pattern [lL][aA][bB][eE][lL] *) token env tok
 
-let map_pat_f8ab07f (env : env) (tok : CST.pat_f8ab07f) =
-  (* pattern [^\\\[\n#\s,=-][^\\\n<]* *) token env tok
+let map_pat_expose (env : env) (tok : CST.pat_expose) =
+  (* pattern [eE][xX][pP][oO][sS][eE] *) token env tok
 
 let map_imm_tok_pat_3a2a380 (env : env) (tok : CST.imm_tok_pat_3a2a380) =
   (* pattern "[^\"\\\\]+" *) token env tok
@@ -43,41 +43,35 @@ let map_heredoc_marker (env : env) (tok : CST.heredoc_marker) =
 let map_imm_tok_rcurl (env : env) (tok : CST.imm_tok_rcurl) =
   (* "}" *) token env tok
 
-let map_pat_f266d6a (env : env) (tok : CST.pat_f266d6a) =
-  (* pattern [-a-zA-Z0-9\._:]+ *) token env tok
+let map_pat_env (env : env) (tok : CST.pat_env) =
+  (* pattern [eE][nN][vV] *) token env tok
 
-let map_pat_expose (env : env) (tok : CST.pat_expose) =
-  (* pattern [eE][xX][pP][oO][sS][eE] *) token env tok
+let map_pat_entr (env : env) (tok : CST.pat_entr) =
+  (* pattern [eE][nN][tT][rR][yY][pP][oO][iI][nN][tT] *) token env tok
 
-let map_pat_heal (env : env) (tok : CST.pat_heal) =
-  (* pattern [hH][eE][aA][lL][tT][hH][cC][hH][eE][cC][kK] *) token env tok
+let map_pat_from (env : env) (tok : CST.pat_from) =
+  (* pattern [fF][rR][oO][mM] *) token env tok
 
-let map_pat_shell (env : env) (tok : CST.pat_shell) =
-  (* pattern [sS][hH][eE][lL][lL] *) token env tok
+let map_pat_run (env : env) (tok : CST.pat_run) =
+  (* pattern [rR][uU][nN] *) token env tok
 
-let map_pat_441cd81 (env : env) (tok : CST.pat_441cd81) =
-  (* pattern [A-Z0-9]+ *) token env tok
+let map_pat_2b6adbc (env : env) (tok : CST.pat_2b6adbc) =
+  (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
 
-let map_pat_9f6bbb9 (env : env) (tok : CST.pat_9f6bbb9) =
-  (* pattern "[^\\s\\n\\\"'\\\\\\$]+" *) token env tok
+let map_pat_9873c86 (env : env) (tok : CST.pat_9873c86) =
+  (* pattern [^-\s\$<] *) token env tok
 
 let map_imm_tok_pat_9f6bbb9 (env : env) (tok : CST.imm_tok_pat_9f6bbb9) =
   (* pattern "[^\\s\\n\\\"'\\\\\\$]+" *) token env tok
 
-let map_pat_05444c2 (env : env) (tok : CST.pat_05444c2) =
-  (* pattern ([a-zA-Z][-A-Za-z0-9_]*|[0-9]+) *) token env tok
-
 let map_heredoc_nl (env : env) (tok : CST.heredoc_nl) =
   (* heredoc_nl *) token env tok
 
-let map_semgrep_metavariable (env : env) (tok : CST.semgrep_metavariable) =
-  (* pattern \$[A-Z_][A-Z_0-9]* *) token env tok
+let map_pat_eda9032 (env : env) (tok : CST.pat_eda9032) =
+  (* pattern \\[^\n,=-] *) token env tok
 
-let map_pat_env (env : env) (tok : CST.pat_env) =
-  (* pattern [eE][nN][vV] *) token env tok
-
-let map_pat_copy (env : env) (tok : CST.pat_copy) =
-  (* pattern [cC][oO][pP][yY] *) token env tok
+let map_pat_b1120d3 (env : env) (tok : CST.pat_b1120d3) =
+  (* pattern [,=-] *) token env tok
 
 let map_imm_tok_mount (env : env) (tok : CST.imm_tok_mount) =
   (* "mount" *) token env tok
@@ -85,62 +79,62 @@ let map_imm_tok_mount (env : env) (tok : CST.imm_tok_mount) =
 let map_imm_tok_pat_8713919 (env : env) (tok : CST.imm_tok_pat_8713919) =
   (* pattern [^\}]+ *) token env tok
 
-let map_pat_2b6adbc (env : env) (tok : CST.pat_2b6adbc) =
-  (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
-
 let map_non_newline_whitespace (env : env) (tok : CST.non_newline_whitespace) =
   (* pattern [\t ]+ *) token env tok
 
-let map_pat_b1120d3 (env : env) (tok : CST.pat_b1120d3) =
-  (* pattern [,=-] *) token env tok
+let map_pat_0851d06 (env : env) (tok : CST.pat_0851d06) =
+  (* pattern <[^-\s\$<] *) token env tok
 
-let map_pat_onbu (env : env) (tok : CST.pat_onbu) =
-  (* pattern [oO][nN][bB][uU][iI][lL][dD] *) token env tok
+let map_pat_arg (env : env) (tok : CST.pat_arg) =
+  (* pattern [aA][rR][gG] *) token env tok
+
+let map_pat_main (env : env) (tok : CST.pat_main) =
+  (* pattern [mM][aA][iI][nN][tT][aA][iI][nN][eE][rR] *) token env tok
 
 let map_imm_tok_pat_bcfc287 (env : env) (tok : CST.imm_tok_pat_bcfc287) =
   (* pattern [^@\s\$]+ *) token env tok
 
-let map_pat_4fd4a56 (env : env) (tok : CST.pat_4fd4a56) =
-  (* pattern .* *) token env tok
+let map_json_escape_sequence (env : env) (tok : CST.json_escape_sequence) =
+  (* pattern "\\\\(?:[\"\\\\/bfnrt]|u[0-9A-Fa-f]{4})" *) token env tok
 
-let map_pat_entr (env : env) (tok : CST.pat_entr) =
-  (* pattern [eE][nN][tT][rR][yY][pP][oO][iI][nN][tT] *) token env tok
+let map_semgrep_metavariable (env : env) (tok : CST.semgrep_metavariable) =
+  (* pattern \$[A-Z_][A-Z_0-9]* *) token env tok
+
+let map_pat_4de4cb9 (env : env) (tok : CST.pat_4de4cb9) =
+  (* pattern [a-zA-Z0-9_]+ *) token env tok
 
 let map_pat_ea34a52 (env : env) (tok : CST.pat_ea34a52) =
   (* pattern [ \t]* *) token env tok
 
-let map_pat_from (env : env) (tok : CST.pat_from) =
-  (* pattern [fF][rR][oO][mM] *) token env tok
+let map_pat_copy (env : env) (tok : CST.pat_copy) =
+  (* pattern [cC][oO][pP][yY] *) token env tok
+
+let map_pat_f266d6a (env : env) (tok : CST.pat_f266d6a) =
+  (* pattern [-a-zA-Z0-9\._:]+ *) token env tok
 
 let map_double_quoted_escape_sequence (env : env) (tok : CST.double_quoted_escape_sequence) =
   (* double_quoted_escape_sequence *) token env tok
 
-let map_variable (env : env) (tok : CST.variable) =
-  (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
-
 let map_imm_tok_pat_441cd81 (env : env) (tok : CST.imm_tok_pat_441cd81) =
   (* pattern [A-Z0-9]+ *) token env tok
 
-let map_pat_label (env : env) (tok : CST.pat_label) =
-  (* pattern [lL][aA][bB][eE][lL] *) token env tok
+let map_pat_heal (env : env) (tok : CST.pat_heal) =
+  (* pattern [hH][eE][aA][lL][tT][hH][cC][hH][eE][cC][kK] *) token env tok
 
-let map_single_quoted_escape_sequence (env : env) (tok : CST.single_quoted_escape_sequence) =
-  (* single_quoted_escape_sequence *) token env tok
-
-let map_pat_a667757 (env : env) (tok : CST.pat_a667757) =
-  (* pattern <[^<] *) token env tok
+let map_pat_9a14b5c (env : env) (tok : CST.pat_9a14b5c) =
+  (* pattern [-a-zA-Z0-9_]+ *) token env tok
 
 let map_imm_tok_colon (env : env) (tok : CST.imm_tok_colon) =
   (* ":" *) token env tok
 
-let map_json_escape_sequence (env : env) (tok : CST.json_escape_sequence) =
-  (* pattern "\\\\(?:[\"\\\\/bfnrt]|u[0-9A-Fa-f]{4})" *) token env tok
+let map_json_array_open (env : env) (tok : CST.json_array_open) =
+  (* json_array_open *) token env tok
 
 let map_imm_tok_pat_9a14b5c (env : env) (tok : CST.imm_tok_pat_9a14b5c) =
   (* pattern [-a-zA-Z0-9_]+ *) token env tok
 
-let map_pat_run (env : env) (tok : CST.pat_run) =
-  (* pattern [rR][uU][nN] *) token env tok
+let map_pat_onbu (env : env) (tok : CST.pat_onbu) =
+  (* pattern [oO][nN][bB][uU][iI][lL][dD] *) token env tok
 
 let map_imm_tok_pat_f46f69d (env : env) (tok : CST.imm_tok_pat_f46f69d) =
   (* pattern [^\s=,]+ *) token env tok
@@ -148,26 +142,29 @@ let map_imm_tok_pat_f46f69d (env : env) (tok : CST.imm_tok_pat_f46f69d) =
 let map_imm_tok_pat_f43f746 (env : env) (tok : CST.imm_tok_pat_f43f746) =
   (* pattern [a-z][-a-z]* *) token env tok
 
+let map_pat_work (env : env) (tok : CST.pat_work) =
+  (* pattern [wW][oO][rR][kK][dD][iI][rR] *) token env tok
+
 let map_imm_tok_at (env : env) (tok : CST.imm_tok_at) =
   (* "@" *) token env tok
 
 let map_imm_tok_pat_f6e1de8 (env : env) (tok : CST.imm_tok_pat_f6e1de8) =
   (* pattern [^\s]+ *) token env tok
 
-let map_pat_9873c86 (env : env) (tok : CST.pat_9873c86) =
-  (* pattern [^-\s\$<] *) token env tok
+let map_pat_7f1e397 (env : env) (tok : CST.pat_7f1e397) =
+  (* pattern [^\\\n#\s,=-][^\\\n<]* *) token env tok
 
-let map_pat_user (env : env) (tok : CST.pat_user) =
-  (* pattern [uU][sS][eE][rR] *) token env tok
+let map_pat_stop (env : env) (tok : CST.pat_stop) =
+  (* pattern [sS][tT][oO][pP][sS][iI][gG][nN][aA][lL] *) token env tok
 
 let map_imm_tok_pat_d2727a0 (env : env) (tok : CST.imm_tok_pat_d2727a0) =
   (* pattern [a-zA-Z0-9:]+ *) token env tok
 
-let map_pat_4de4cb9 (env : env) (tok : CST.pat_4de4cb9) =
-  (* pattern [a-zA-Z0-9_]+ *) token env tok
+let map_pat_4a2f38a (env : env) (tok : CST.pat_4a2f38a) =
+  (* pattern [cC][rR][oO][sS][sS]_[bB][uU][iI][lL][dD][a-zA-Z_]* *) token env tok
 
-let map_pat_stop (env : env) (tok : CST.pat_stop) =
-  (* pattern [sS][tT][oO][pP][sS][iI][gG][nN][aA][lL] *) token env tok
+let map_pat_shell (env : env) (tok : CST.pat_shell) =
+  (* pattern [sS][hH][eE][lL][lL] *) token env tok
 
 let map_imm_tok_pat_2b37705 (env : env) (tok : CST.imm_tok_pat_2b37705) =
   (* pattern [^@:\s\$]+ *) token env tok
@@ -184,35 +181,38 @@ let map_imm_tok_pat_0c7fc22 (env : env) (tok : CST.imm_tok_pat_0c7fc22) =
 let map_imm_tok_lcurl (env : env) (tok : CST.imm_tok_lcurl) =
   (* "{" *) token env tok
 
-let map_pat_add (env : env) (tok : CST.pat_add) =
-  (* pattern [aA][dD][dD] *) token env tok
-
-let map_pat_e0f3805 (env : env) (tok : CST.pat_e0f3805) =
-  (* pattern \d+(-\d+)? *) token env tok
-
-let map_pat_eda9032 (env : env) (tok : CST.pat_eda9032) =
-  (* pattern \\[^\n,=-] *) token env tok
-
-let map_pat_volume (env : env) (tok : CST.pat_volume) =
-  (* pattern [vV][oO][lL][uU][mM][eE] *) token env tok
-
-let map_pat_as (env : env) (tok : CST.pat_as) =
-  (* pattern [aA][sS] *) token env tok
-
-let map_imm_tok_comma (env : env) (tok : CST.imm_tok_comma) =
-  (* "," *) token env tok
+let map_pat_9f6bbb9 (env : env) (tok : CST.pat_9f6bbb9) =
+  (* pattern "[^\\s\\n\\\"'\\\\\\$]+" *) token env tok
 
 let map_pat_cmd (env : env) (tok : CST.pat_cmd) =
   (* pattern [cC][mM][dD] *) token env tok
 
-let map_pat_arg (env : env) (tok : CST.pat_arg) =
-  (* pattern [aA][rR][gG] *) token env tok
+let map_pat_e0f3805 (env : env) (tok : CST.pat_e0f3805) =
+  (* pattern \d+(-\d+)? *) token env tok
 
-let map_pat_work (env : env) (tok : CST.pat_work) =
-  (* pattern [wW][oO][rR][kK][dD][iI][rR] *) token env tok
+let map_pat_user (env : env) (tok : CST.pat_user) =
+  (* pattern [uU][sS][eE][rR] *) token env tok
+
+let map_pat_add (env : env) (tok : CST.pat_add) =
+  (* pattern [aA][dD][dD] *) token env tok
+
+let map_imm_tok_comma (env : env) (tok : CST.imm_tok_comma) =
+  (* "," *) token env tok
+
+let map_pat_as (env : env) (tok : CST.pat_as) =
+  (* pattern [aA][sS] *) token env tok
+
+let map_pat_a667757 (env : env) (tok : CST.pat_a667757) =
+  (* pattern <[^<] *) token env tok
+
+let map_pat_volume (env : env) (tok : CST.pat_volume) =
+  (* pattern [vV][oO][lL][uU][mM][eE] *) token env tok
 
 let map_imm_tok_dollar (env : env) (tok : CST.imm_tok_dollar) =
   (* "$" *) token env tok
+
+let map_variable (env : env) (tok : CST.variable) =
+  (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
 
 let map_imm_tok_pat_0ab9261 (env : env) (tok : CST.imm_tok_pat_0ab9261) =
   (* pattern "[^'\\n\\\\]+" *) token env tok
@@ -220,44 +220,29 @@ let map_imm_tok_pat_0ab9261 (env : env) (tok : CST.imm_tok_pat_0ab9261) =
 let map_imm_tok_bslashspace (env : env) (tok : CST.imm_tok_bslashspace) =
   (* "\\ " *) token env tok
 
-let map_pat_4a2f38a (env : env) (tok : CST.pat_4a2f38a) =
-  (* pattern [cC][rR][oO][sS][sS]_[bB][uU][iI][lL][dD][a-zA-Z_]* *) token env tok
-
-let map_pat_9a14b5c (env : env) (tok : CST.pat_9a14b5c) =
-  (* pattern [-a-zA-Z0-9_]+ *) token env tok
-
-let map_heredoc_line (env : env) (tok : CST.heredoc_line) =
-  (* heredoc_line *) token env tok
-
-let map_imm_tok_eq (env : env) (tok : CST.imm_tok_eq) =
-  (* "=" *) token env tok
+let map_pat_441cd81 (env : env) (tok : CST.pat_441cd81) =
+  (* pattern [A-Z0-9]+ *) token env tok
 
 let map_pat_8165e5f (env : env) (tok : CST.pat_8165e5f) =
   (* pattern [^@:\s\$-] *) token env tok
 
-let map_label_key (env : env) (x : CST.label_key) =
-  map_pat_f266d6a env x
+let map_heredoc_line (env : env) (tok : CST.heredoc_line) =
+  (* heredoc_line *) token env tok
+
+let map_single_quoted_escape_sequence (env : env) (tok : CST.single_quoted_escape_sequence) =
+  (* single_quoted_escape_sequence *) token env tok
+
+let map_imm_tok_eq (env : env) (tok : CST.imm_tok_eq) =
+  (* "=" *) token env tok
+
+let map_pat_4fd4a56 (env : env) (tok : CST.pat_4fd4a56) =
+  (* pattern .* *) token env tok
 
 let map_env_key (env : env) (x : CST.env_key) =
   map_pat_2b6adbc env x
 
-let map_maintainer_instruction (env : env) ((v1, v2) : CST.maintainer_instruction) =
-  let v1 = map_pat_main env v1 in
-  let v2 = map_pat_4fd4a56 env v2 in
-  R.Tuple [v1; v2]
-
-let map_expansion_body (env : env) (x : CST.expansion_body) =
-  (match x with
-  | `Var tok -> R.Case ("Var",
-      (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
-    )
-  | `Imm_tok_lcurl_imm_tok_pat_8713919_imm_tok_rcurl (v1, v2, v3) -> R.Case ("Imm_tok_lcurl_imm_tok_pat_8713919_imm_tok_rcurl",
-      let v1 = map_imm_tok_lcurl env v1 in
-      let v2 = map_imm_tok_pat_8713919 env v2 in
-      let v3 = map_imm_tok_rcurl env v3 in
-      R.Tuple [v1; v2; v3]
-    )
-  )
+let map_label_key (env : env) (x : CST.label_key) =
+  map_pat_f266d6a env x
 
 let map_expose_port (env : env) (x : CST.expose_port) =
   (match x with
@@ -295,8 +280,8 @@ let map_shell_fragment (env : env) (xs : CST.shell_fragment) =
     | `Pat_b1120d3 x -> R.Case ("Pat_b1120d3",
         map_pat_b1120d3 env x
       )
-    | `Pat_f8ab07f x -> R.Case ("Pat_f8ab07f",
-        map_pat_f8ab07f env x
+    | `Pat_7f1e397 x -> R.Case ("Pat_7f1e397",
+        map_pat_7f1e397 env x
       )
     | `Pat_eda9032 x -> R.Case ("Pat_eda9032",
         map_pat_eda9032 env x
@@ -306,6 +291,31 @@ let map_shell_fragment (env : env) (xs : CST.shell_fragment) =
       )
     )
   ) xs)
+
+let map_expansion_body (env : env) (x : CST.expansion_body) =
+  (match x with
+  | `Var tok -> R.Case ("Var",
+      (* pattern [a-zA-Z_][a-zA-Z0-9_]* *) token env tok
+    )
+  | `Imm_tok_lcurl_imm_tok_pat_8713919_imm_tok_rcurl (v1, v2, v3) -> R.Case ("Imm_tok_lcurl_imm_tok_pat_8713919_imm_tok_rcurl",
+      let v1 = map_imm_tok_lcurl env v1 in
+      let v2 = map_imm_tok_pat_8713919 env v2 in
+      let v3 = map_imm_tok_rcurl env v3 in
+      R.Tuple [v1; v2; v3]
+    )
+  )
+
+let map_heredoc_block (env : env) ((v1, v2, v3) : CST.heredoc_block) =
+  let v1 = (* heredoc_nl *) token env v1 in
+  let v2 =
+    R.List (List.map (fun (v1, v2) ->
+      let v1 = (* heredoc_line *) token env v1 in
+      let v2 = (* "\n" *) token env v2 in
+      R.Tuple [v1; v2]
+    ) v2)
+  in
+  let v3 = (* heredoc_end *) token env v3 in
+  R.Tuple [v1; v2; v3]
 
 let map_single_quoted_string (env : env) ((v1, v2, v3) : CST.single_quoted_string) =
   let v1 = (* "'" *) token env v1 in
@@ -327,23 +337,6 @@ let map_single_quoted_string (env : env) ((v1, v2, v3) : CST.single_quoted_strin
   let v3 = (* "'" *) token env v3 in
   R.Tuple [v1; v2; v3]
 
-let map_cross_build_instruction (env : env) ((v1, v2) : CST.cross_build_instruction) =
-  let v1 = map_pat_4a2f38a env v1 in
-  let v2 = map_pat_4fd4a56 env v2 in
-  R.Tuple [v1; v2]
-
-let map_heredoc_block (env : env) ((v1, v2, v3) : CST.heredoc_block) =
-  let v1 = (* heredoc_nl *) token env v1 in
-  let v2 =
-    R.List (List.map (fun (v1, v2) ->
-      let v1 = (* heredoc_line *) token env v1 in
-      let v2 = (* "\n" *) token env v2 in
-      R.Tuple [v1; v2]
-    ) v2)
-  in
-  let v3 = (* heredoc_end *) token env v3 in
-  R.Tuple [v1; v2; v3]
-
 let map_param (env : env) ((v1, v2, v3, v4) : CST.param) =
   let v1 = (* "--" *) token env v1 in
   let v2 = map_imm_tok_pat_f43f746 env v2 in
@@ -356,6 +349,16 @@ let map_mount_param_param (env : env) ((v1, v2, v3) : CST.mount_param_param) =
   let v2 = map_imm_tok_eq env v2 in
   let v3 = map_imm_tok_pat_f46f69d env v3 in
   R.Tuple [v1; v2; v3]
+
+let map_maintainer_instruction (env : env) ((v1, v2) : CST.maintainer_instruction) =
+  let v1 = map_pat_main env v1 in
+  let v2 = map_pat_4fd4a56 env v2 in
+  R.Tuple [v1; v2]
+
+let map_cross_build_instruction (env : env) ((v1, v2) : CST.cross_build_instruction) =
+  let v1 = map_pat_4a2f38a env v1 in
+  let v2 = map_pat_4fd4a56 env v2 in
+  R.Tuple [v1; v2]
 
 let map_array_element (env : env) (x : CST.array_element) =
   (match x with
@@ -384,16 +387,6 @@ let map_array_element (env : env) (x : CST.array_element) =
     )
   )
 
-let map_imm_expansion (env : env) ((v1, v2) : CST.imm_expansion) =
-  let v1 = map_imm_tok_dollar env v1 in
-  let v2 = map_expansion_body env v2 in
-  R.Tuple [v1; v2]
-
-let map_expansion (env : env) ((v1, v2) : CST.expansion) =
-  let v1 = (* "$" *) token env v1 in
-  let v2 = map_expansion_body env v2 in
-  R.Tuple [v1; v2]
-
 let map_shell_command (env : env) (x : CST.shell_command) =
   (match x with
   | `Semg_ellips tok -> R.Case ("Semg_ellips",
@@ -411,6 +404,16 @@ let map_shell_command (env : env) (x : CST.shell_command) =
       R.Tuple [v1; v2]
     )
   )
+
+let map_imm_expansion (env : env) ((v1, v2) : CST.imm_expansion) =
+  let v1 = map_imm_tok_dollar env v1 in
+  let v2 = map_expansion_body env v2 in
+  R.Tuple [v1; v2]
+
+let map_expansion (env : env) ((v1, v2) : CST.expansion) =
+  let v1 = (* "$" *) token env v1 in
+  let v2 = map_expansion_body env v2 in
+  R.Tuple [v1; v2]
 
 let map_anon_choice_param_88d8a28 (env : env) (x : CST.anon_choice_param_88d8a28) =
   (match x with
@@ -439,7 +442,7 @@ let map_mount_param (env : env) ((v1, v2, v3, v4, v5) : CST.mount_param) =
   R.Tuple [v1; v2; v3; v4; v5]
 
 let map_json_string_array (env : env) ((v1, v2, v3) : CST.json_string_array) =
-  let v1 = (* "[" *) token env v1 in
+  let v1 = (* json_array_open *) token env v1 in
   let v2 =
     (match v2 with
     | Some (v1, v2) -> R.Option (Some (
@@ -477,11 +480,6 @@ let map_expose_instruction (env : env) ((v1, v2) : CST.expose_instruction) =
   in
   R.Tuple [v1; v2]
 
-let map_shell_instruction (env : env) ((v1, v2) : CST.shell_instruction) =
-  let v1 = map_pat_shell env v1 in
-  let v2 = map_json_string_array env v2 in
-  R.Tuple [v1; v2]
-
 let map_anon_choice_json_str_array_0106ace (env : env) (x : CST.anon_choice_json_str_array_0106ace) =
   (match x with
   | `Json_str_array x -> R.Case ("Json_str_array",
@@ -491,6 +489,26 @@ let map_anon_choice_json_str_array_0106ace (env : env) (x : CST.anon_choice_json
       map_shell_command env x
     )
   )
+
+let map_shell_instruction (env : env) ((v1, v2) : CST.shell_instruction) =
+  let v1 = map_pat_shell env v1 in
+  let v2 = map_json_string_array env v2 in
+  R.Tuple [v1; v2]
+
+let map_unquoted_string (env : env) (xs : CST.unquoted_string) =
+  R.List (List.map (fun x ->
+    (match x with
+    | `Imm_tok_pat_9f6bbb9 x -> R.Case ("Imm_tok_pat_9f6bbb9",
+        map_imm_tok_pat_9f6bbb9 env x
+      )
+    | `Imm_tok_bsla x -> R.Case ("Imm_tok_bsla",
+        map_imm_tok_bslashspace env x
+      )
+    | `Imme_expa x -> R.Case ("Imme_expa",
+        map_immediate_expansion env x
+      )
+    )
+  ) xs)
 
 let map_double_quoted_string (env : env) ((v1, v2, v3) : CST.double_quoted_string) =
   let v1 = (* "\"" *) token env v1 in
@@ -531,31 +549,6 @@ let map_image_tag (env : env) ((v1, v2) : CST.image_tag) =
   in
   R.Tuple [v1; v2]
 
-let map_stopsignal_value (env : env) ((v1, v2) : CST.stopsignal_value) =
-  let v1 =
-    (match v1 with
-    | `Pat_441cd81 x -> R.Case ("Pat_441cd81",
-        map_pat_441cd81 env x
-      )
-    | `Expa x -> R.Case ("Expa",
-        map_expansion env x
-      )
-    )
-  in
-  let v2 =
-    R.List (List.map (fun x ->
-      (match x with
-      | `Imm_tok_pat_441cd81 x -> R.Case ("Imm_tok_pat_441cd81",
-          map_imm_tok_pat_441cd81 env x
-        )
-      | `Imme_expa x -> R.Case ("Imme_expa",
-          map_immediate_expansion env x
-        )
-      )
-    ) v2)
-  in
-  R.Tuple [v1; v2]
-
 let map_image_alias (env : env) ((v1, v2) : CST.image_alias) =
   let v1 =
     (match v1 with
@@ -581,20 +574,30 @@ let map_image_alias (env : env) ((v1, v2) : CST.image_alias) =
   in
   R.Tuple [v1; v2]
 
-let map_unquoted_string (env : env) (xs : CST.unquoted_string) =
-  R.List (List.map (fun x ->
-    (match x with
-    | `Imm_tok_pat_9f6bbb9 x -> R.Case ("Imm_tok_pat_9f6bbb9",
-        map_imm_tok_pat_9f6bbb9 env x
+let map_stopsignal_value (env : env) ((v1, v2) : CST.stopsignal_value) =
+  let v1 =
+    (match v1 with
+    | `Pat_441cd81 x -> R.Case ("Pat_441cd81",
+        map_pat_441cd81 env x
       )
-    | `Imm_tok_bsla x -> R.Case ("Imm_tok_bsla",
-        map_imm_tok_bslashspace env x
-      )
-    | `Imme_expa x -> R.Case ("Imme_expa",
-        map_immediate_expansion env x
+    | `Expa x -> R.Case ("Expa",
+        map_expansion env x
       )
     )
-  ) xs)
+  in
+  let v2 =
+    R.List (List.map (fun x ->
+      (match x with
+      | `Imm_tok_pat_441cd81 x -> R.Case ("Imm_tok_pat_441cd81",
+          map_imm_tok_pat_441cd81 env x
+        )
+      | `Imme_expa x -> R.Case ("Imme_expa",
+          map_immediate_expansion env x
+        )
+      )
+    ) v2)
+  in
+  R.Tuple [v1; v2]
 
 let map_image_name (env : env) ((v1, v2) : CST.image_name) =
   let v1 =
@@ -706,11 +709,6 @@ let map_env_value_element (env : env) (xs : CST.env_value_element) =
     )
   ) xs)
 
-let map_stopsignal_instruction (env : env) ((v1, v2) : CST.stopsignal_instruction) =
-  let v1 = map_pat_stop env v1 in
-  let v2 = map_stopsignal_value env v2 in
-  R.Tuple [v1; v2]
-
 let map_spaced_label_pair (env : env) ((v1, v2, v3) : CST.spaced_label_pair) =
   let v1 = map_label_key env v1 in
   let v2 = map_imm_tok_pat_3d340f6 env v2 in
@@ -744,6 +742,11 @@ let map_anon_choice_double_quoted_str_6156383 (env : env) (x : CST.anon_choice_d
       map_unquoted_string env x
     )
   )
+
+let map_stopsignal_instruction (env : env) ((v1, v2) : CST.stopsignal_instruction) =
+  let v1 = map_pat_stop env v1 in
+  let v2 = map_stopsignal_value env v2 in
+  R.Tuple [v1; v2]
 
 let map_user_name_or_group (env : env) ((v1, v2) : CST.user_name_or_group) =
   let v1 =
@@ -915,29 +918,6 @@ let map_env_pair (env : env) (x : CST.env_pair) =
     )
   )
 
-let map_arg_instruction (env : env) ((v1, v2, v3) : CST.arg_instruction) =
-  let v1 = map_pat_arg env v1 in
-  let v2 =
-    (match v2 with
-    | `Semg_meta tok -> R.Case ("Semg_meta",
-        (* pattern \$[A-Z_][A-Z_0-9]* *) token env tok
-      )
-    | `Pat_4de4cb9 x -> R.Case ("Pat_4de4cb9",
-        map_pat_4de4cb9 env x
-      )
-    )
-  in
-  let v3 =
-    (match v3 with
-    | Some (v1, v2) -> R.Option (Some (
-        let v1 = map_imm_tok_eq env v1 in
-        let v2 = map_anon_choice_double_quoted_str_6156383 env v2 in
-        R.Tuple [v1; v2]
-      ))
-    | None -> R.Option None)
-  in
-  R.Tuple [v1; v2; v3]
-
 let map_label_pair (env : env) (x : CST.label_pair) =
   (match x with
   | `Semg_ellips tok -> R.Case ("Semg_ellips",
@@ -965,6 +945,29 @@ let map_label_pair (env : env) (x : CST.label_pair) =
       R.Tuple [v1; v2; v3]
     )
   )
+
+let map_arg_instruction (env : env) ((v1, v2, v3) : CST.arg_instruction) =
+  let v1 = map_pat_arg env v1 in
+  let v2 =
+    (match v2 with
+    | `Semg_meta tok -> R.Case ("Semg_meta",
+        (* pattern \$[A-Z_][A-Z_0-9]* *) token env tok
+      )
+    | `Pat_4de4cb9 x -> R.Case ("Pat_4de4cb9",
+        map_pat_4de4cb9 env x
+      )
+    )
+  in
+  let v3 =
+    (match v3 with
+    | Some (v1, v2) -> R.Option (Some (
+        let v1 = map_imm_tok_eq env v1 in
+        let v2 = map_anon_choice_double_quoted_str_6156383 env v2 in
+        R.Tuple [v1; v2]
+      ))
+    | None -> R.Option None)
+  in
+  R.Tuple [v1; v2; v3]
 
 let map_user_instruction (env : env) ((v1, v2, v3) : CST.user_instruction) =
   let v1 = map_pat_user env v1 in
@@ -1033,11 +1036,6 @@ let map_add_instruction (env : env) ((v1, v2, v3, v4, v5) : CST.add_instruction)
   let v5 = R.List (List.map (map_heredoc_block env) v5) in
   R.Tuple [v1; v2; v3; v4; v5]
 
-let map_workdir_instruction (env : env) ((v1, v2) : CST.workdir_instruction) =
-  let v1 = map_pat_work env v1 in
-  let v2 = map_path env v2 in
-  R.Tuple [v1; v2]
-
 let map_volume_instruction (env : env) ((v1, v2) : CST.volume_instruction) =
   let v1 = map_pat_volume env v1 in
   let v2 =
@@ -1058,6 +1056,11 @@ let map_volume_instruction (env : env) ((v1, v2) : CST.volume_instruction) =
       )
     )
   in
+  R.Tuple [v1; v2]
+
+let map_workdir_instruction (env : env) ((v1, v2) : CST.workdir_instruction) =
+  let v1 = map_pat_work env v1 in
+  let v2 = map_path env v2 in
   R.Tuple [v1; v2]
 
 let map_spaced_env_pair (env : env) ((v1, v2, v3) : CST.spaced_env_pair) =

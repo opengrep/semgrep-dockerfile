@@ -20,6 +20,7 @@ enum TokenType {
     HEREDOC_LINE,
     HEREDOC_END,
     HEREDOC_NL,
+    JSON_ARRAY_OPEN,
     ERROR_SENTINEL,
 };
 
@@ -118,6 +119,208 @@ static void skip_whitespace(TSLexer *lexer) {
     while (lexer->lookahead != '\0' && lexer->lookahead != '\n' &&
            iswspace(lexer->lookahead))
         lexer->advance(lexer, true);
+}
+
+/*
+   Deciding whether a '[' opens an exec-form array or is just the first
+   character of a shell command requires unbounded lookahead: docker itself
+   tries to JSON-parse the argument and falls back to the shell form when that
+   fails. A regex token can't express that, so we do the lookahead here and
+   emit JSON_ARRAY_OPEN only for a '[' that really does open an array. When we
+   decline, the normal lexer takes over and the '[' starts a shell fragment.
+*/
+
+// How much lookahead we're willing to spend on the decision. It only bounds
+// the pathological case: validation gives up at the first character that
+// can't occur in an array, so a '[' in a shell command is rejected right
+// away. The limit is generous because real arrays do get long -- a single
+// ENTRYPOINT holding a Java classpath can run to several kilobytes.
+#define JSON_ARRAY_LOOKAHEAD 65536
+
+typedef struct {
+    TSLexer *lexer;
+    unsigned budget;
+} json_scanner;
+
+// Returns false at the end of the file or once we've used up our lookahead
+// budget; in both cases the array is not one we're willing to recognize.
+static bool json_advance(json_scanner *s) {
+    if (s->budget == 0 || s->lexer->lookahead == '\0')
+        return false;
+
+    s->budget--;
+    s->lexer->advance(s->lexer, false);
+    return true;
+}
+
+// Skips whatever the grammar treats as an 'extra' between the tokens of an
+// array: whitespace, line continuations and comments.
+static bool json_skip_extras(json_scanner *s) {
+    for (;;) {
+        switch (s->lexer->lookahead) {
+        case ' ':
+        case '\t':
+        case '\r':
+        case '\n':
+            if (!json_advance(s))
+                return false;
+            break;
+
+        case '#':
+            while (s->lexer->lookahead != '\n') {
+                if (!json_advance(s))
+                    return false;
+            }
+            break;
+
+        case '\\':
+            // A backslash is only allowed here as a line continuation.
+            if (!json_advance(s))
+                return false;
+            while (s->lexer->lookahead == ' ' || s->lexer->lookahead == '\t') {
+                if (!json_advance(s))
+                    return false;
+            }
+            if (s->lexer->lookahead != '\n')
+                return false;
+            if (!json_advance(s))
+                return false;
+            break;
+
+        default:
+            return true;
+        }
+    }
+}
+
+// A JSON string, which unlike the other double-quoted strings supports no
+// $-expansions and may not span lines.
+static bool json_scan_string(json_scanner *s) {
+    // opening quote
+    if (!json_advance(s))
+        return false;
+
+    for (;;) {
+        switch (s->lexer->lookahead) {
+        case '"':
+            return json_advance(s);
+
+        case '\n':
+            return false;
+
+        case '\\':
+            if (!json_advance(s))
+                return false;
+
+            if (s->lexer->lookahead == 'u') {
+                if (!json_advance(s))
+                    return false;
+                for (unsigned i = 0; i < 4; i++) {
+                    if (!iswxdigit(s->lexer->lookahead))
+                        return false;
+                    if (!json_advance(s))
+                        return false;
+                }
+                break;
+            }
+
+            switch (s->lexer->lookahead) {
+            case '"':
+            case '\\':
+            case '/':
+            case 'b':
+            case 'f':
+            case 'n':
+            case 'r':
+            case 't':
+                if (!json_advance(s))
+                    return false;
+                break;
+            default:
+                return false;
+            }
+            break;
+
+        default:
+            if (!json_advance(s))
+                return false;
+        }
+    }
+}
+
+// The elements the semgrep grammar allows in an array: JSON strings plus the
+// pattern constructs '...' and '$METAVARIABLE'.
+static bool json_scan_element(json_scanner *s) {
+    int32_t c = s->lexer->lookahead;
+
+    if (c == '"')
+        return json_scan_string(s);
+
+    if (c == '.') {
+        for (unsigned i = 0; i < 3; i++) {
+            if (s->lexer->lookahead != '.')
+                return false;
+            if (!json_advance(s))
+                return false;
+        }
+        return true;
+    }
+
+    if (c == '$') {
+        if (!json_advance(s))
+            return false;
+
+        c = s->lexer->lookahead;
+        if (c != '_' && !(c >= 'A' && c <= 'Z'))
+            return false;
+
+        do {
+            if (!json_advance(s))
+                return false;
+            c = s->lexer->lookahead;
+        } while (c == '_' || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'));
+
+        return true;
+    }
+
+    return false;
+}
+
+// Called with the lookahead positioned on the opening '['.
+static bool scan_json_array_open(TSLexer *lexer) {
+    lexer->advance(lexer, false);
+
+    // The token we emit is the '[' alone; everything below is lookahead used
+    // only to decide whether to emit it at all.
+    lexer->mark_end(lexer);
+
+    json_scanner s = {lexer, JSON_ARRAY_LOOKAHEAD};
+
+    if (!json_skip_extras(&s))
+        return false;
+
+    if (lexer->lookahead != ']') {
+        for (;;) {
+            if (!json_scan_element(&s))
+                return false;
+            if (!json_skip_extras(&s))
+                return false;
+
+            if (lexer->lookahead != ',')
+                break;
+
+            if (!json_advance(&s))
+                return false;
+            if (!json_skip_extras(&s))
+                return false;
+        }
+
+        if (lexer->lookahead != ']')
+            return false;
+    }
+
+    lexer->result_symbol = JSON_ARRAY_OPEN;
+    return true;
 }
 
 static bool scan_marker(scanner_state *state, TSLexer *lexer) {
@@ -304,6 +507,16 @@ bool tree_sitter_dockerfile_external_scanner_scan(void *payload, TSLexer *lexer,
             lexer->advance(lexer, false);
             return true;
         }
+    }
+
+    if (valid_symbols[JSON_ARRAY_OPEN]) {
+        skip_whitespace(lexer);
+
+        // No other external token can start with '[', so once we've seen one
+        // there is nothing left to try. Bailing out here also keeps the
+        // lookahead below from moving the lexer out from under scan_marker.
+        if (lexer->lookahead == '[')
+            return scan_json_array_open(lexer);
     }
 
     if (valid_symbols[HEREDOC_MARKER]) {

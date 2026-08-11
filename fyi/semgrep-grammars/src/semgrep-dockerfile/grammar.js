@@ -22,7 +22,7 @@ module.exports = grammar(base_grammar, {
     // overrides the original definition
     json_string_array: ($) =>
       seq(
-        "[",
+        alias($.json_array_open, "["),
         optional(
           seq($._array_element, repeat(seq(",", $._array_element)))
         ),
