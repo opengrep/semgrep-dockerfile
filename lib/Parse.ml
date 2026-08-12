@@ -43,88 +43,82 @@ let extras = [
 
 let children_regexps : (string * Run.exp option) list = [
   "imm_tok_pat_8713919", None;
-  "pat_4de4cb9", None;
-  "pat_stop", None;
-  "pat_main", None;
+  "pat_4a2f38a", None;
+  "pat_shell", None;
+  "pat_label", None;
   "heredoc_line", None;
   "imm_tok_pat_7642c4f", None;
   "imm_tok_pat_9f6bbb9", None;
   "comment", None;
-  "pat_label", None;
   "pat_heal", None;
-  "pat_run", None;
-  "pat_work", None;
-  "pat_8165e5f", None;
-  "pat_as", None;
-  "imm_tok_pat_f46f69d", None;
-  "pat_4a2f38a", None;
-  "single_quoted_escape_sequence", None;
   "pat_from", None;
-  "line_continuation", None;
-  "pat_entr", None;
+  "pat_onbu", None;
+  "pat_volume", None;
+  "pat_4fd4a56", None;
+  "pat_add", None;
+  "imm_tok_pat_f46f69d", None;
+  "pat_441cd81", None;
+  "pat_f266d6a", None;
+  "pat_ea34a52", None;
   "imm_tok_pat_3a2a380", None;
   "imm_tok_pat_d2727a0", None;
-  "pat_441cd81", None;
-  "pat_4fd4a56", None;
   "pat_2b6adbc", None;
-  "heredoc_end", None;
-  "pat_ea34a52", None;
-  "pat_user", None;
-  "imm_tok_colon", None;
+  "semgrep_metavariable", None;
+  "pat_4de4cb9", None;
   "pat_0851d06", None;
-  "variable", None;
+  "line_continuation", None;
+  "heredoc_end", None;
+  "pat_copy", None;
+  "pat_stop", None;
+  "imm_tok_colon", None;
+  "pat_05444c2", None;
   "imm_tok_pat_f6e1de8", None;
-  "pat_9f6bbb9", None;
-  "pat_f8ab07f", None;
-  "heredoc_marker", None;
+  "single_quoted_escape_sequence", None;
+  "pat_9873c86", None;
   "pat_expose", None;
-  "pat_onbu", None;
-  "json_escape_sequence", None;
+  "heredoc_marker", None;
+  "pat_entr", None;
+  "pat_main", None;
+  "json_array_open", None;
   "imm_tok_pat_9a14b5c", None;
-  "pat_shell", None;
-  "pat_b1120d3", None;
+  "pat_run", None;
+  "pat_arg", None;
   "imm_tok_lcurl", None;
   "imm_tok_pat_f43f746", None;
-  "semgrep_metavariable", None;
-  "pat_volume", None;
   "semgrep_ellipsis", None;
+  "variable", None;
+  "pat_user", None;
   "heredoc_nl", None;
   "imm_tok_dollar", None;
-  "pat_add", None;
+  "pat_9f6bbb9", None;
   "imm_tok_rcurl", None;
-  "pat_9a14b5c", None;
+  "pat_8165e5f", None;
   "imm_tok_at", None;
-  "pat_05444c2", None;
+  "non_newline_whitespace", None;
+  "pat_work", None;
   "imm_tok_pat_589b0f8", None;
   "imm_tok_pat_bcfc287", None;
   "imm_tok_pat_441cd81", None;
-  "non_newline_whitespace", None;
   "imm_tok_pat_2b37705", None;
-  "pat_cmd", None;
-  "pat_env", None;
-  "pat_f266d6a", None;
-  "required_line_continuation", None;
-  "imm_tok_comma", None;
-  "pat_e0f3805", None;
-  "imm_tok_mount", None;
+  "pat_as", None;
   "pat_eda9032", None;
-  "pat_copy", None;
+  "pat_env", None;
+  "imm_tok_comma", None;
+  "json_escape_sequence", None;
+  "pat_cmd", None;
+  "imm_tok_mount", None;
+  "pat_e0f3805", None;
+  "pat_b1120d3", None;
+  "required_line_continuation", None;
   "imm_tok_pat_0ab9261", None;
   "imm_tok_pat_3d340f6", None;
   "imm_tok_eq", None;
-  "pat_9873c86", None;
+  "pat_7f1e397", None;
   "double_quoted_escape_sequence", None;
-  "pat_arg", None;
+  "pat_a667757", None;
   "imm_tok_bslashspace", None;
   "imm_tok_pat_0c7fc22", None;
-  "pat_a667757", None;
-  "maintainer_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_main");
-      Token (Name "pat_4fd4a56");
-    ];
-  );
+  "pat_9a14b5c", None;
   "cross_build_instruction",
   Some (
     Seq [
@@ -133,17 +127,11 @@ let children_regexps : (string * Run.exp option) list = [
     ];
   );
   "env_key", Some (Token (Name "pat_2b6adbc"););
-  "json_string",
+  "maintainer_instruction",
   Some (
     Seq [
-      Token (Literal "\"");
-      Repeat (
-        Alt [|
-          Token (Name "imm_tok_pat_3a2a380");
-          Token (Name "json_escape_sequence");
-        |];
-      );
-      Token (Literal "\"");
+      Token (Name "pat_main");
+      Token (Name "pat_4fd4a56");
     ];
   );
   "flag_param",
@@ -176,6 +164,19 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "imm_tok_rcurl");
       ];
     |];
+  );
+  "json_string",
+  Some (
+    Seq [
+      Token (Literal "\"");
+      Repeat (
+        Alt [|
+          Token (Name "imm_tok_pat_3a2a380");
+          Token (Name "json_escape_sequence");
+        |];
+      );
+      Token (Literal "\"");
+    ];
   );
   "expose_port",
   Some (
@@ -232,19 +233,11 @@ let children_regexps : (string * Run.exp option) list = [
           Token (Name "pat_ea34a52");
         ];
         Token (Name "pat_b1120d3");
-        Token (Name "pat_f8ab07f");
+        Token (Name "pat_7f1e397");
         Token (Name "pat_eda9032");
         Token (Name "pat_a667757");
       |];
     );
-  );
-  "array_element",
-  Some (
-    Alt [|
-      Token (Name "json_string");
-      Token (Name "semgrep_ellipsis");
-      Token (Name "semgrep_metavariable");
-    |];
   );
   "expansion",
   Some (
@@ -259,6 +252,14 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "imm_tok_dollar");
       Token (Name "expansion_body");
     ];
+  );
+  "array_element",
+  Some (
+    Alt [|
+      Token (Name "json_string");
+      Token (Name "semgrep_ellipsis");
+      Token (Name "semgrep_metavariable");
+    |];
   );
   "mount_param",
   Some (
@@ -290,10 +291,23 @@ let children_regexps : (string * Run.exp option) list = [
       ];
     |];
   );
+  "expose_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_expose");
+      Repeat1 (
+        Alt [|
+          Token (Name "expose_port");
+          Token (Name "expansion");
+        |];
+      );
+    ];
+  );
+  "immediate_expansion", Some (Token (Name "imm_expansion"););
   "json_string_array",
   Some (
     Seq [
-      Token (Literal "[");
+      Token (Name "json_array_open");
       Opt (
         Seq [
           Token (Name "array_element");
@@ -308,64 +322,15 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "]");
     ];
   );
-  "expose_instruction",
+  "unquoted_string",
   Some (
-    Seq [
-      Token (Name "pat_expose");
-      Repeat1 (
-        Alt [|
-          Token (Name "expose_port");
-          Token (Name "expansion");
-        |];
-      );
-    ];
-  );
-  "immediate_expansion", Some (Token (Name "imm_expansion"););
-  "cmd_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_cmd");
+    Repeat1 (
       Alt [|
-        Token (Name "json_string_array");
-        Token (Name "shell_command");
+        Token (Name "imm_tok_pat_9f6bbb9");
+        Token (Name "imm_tok_bslashspace");
+        Token (Name "immediate_expansion");
       |];
-    ];
-  );
-  "entrypoint_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_entr");
-      Alt [|
-        Token (Name "json_string_array");
-        Token (Name "shell_command");
-      |];
-    ];
-  );
-  "shell_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_shell");
-      Token (Name "json_string_array");
-    ];
-  );
-  "run_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_run");
-      Repeat (
-        Alt [|
-          Token (Name "param");
-          Token (Name "mount_param");
-        |];
-      );
-      Alt [|
-        Token (Name "json_string_array");
-        Token (Name "shell_command");
-      |];
-      Repeat (
-        Token (Name "heredoc_block");
-      );
-    ];
+    );
   );
   "image_name",
   Some (
@@ -397,15 +362,20 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Literal "\"");
     ];
   );
-  "unquoted_string",
+  "stopsignal_value",
   Some (
-    Repeat1 (
+    Seq [
       Alt [|
-        Token (Name "imm_tok_pat_9f6bbb9");
-        Token (Name "imm_tok_bslashspace");
-        Token (Name "immediate_expansion");
+        Token (Name "pat_441cd81");
+        Token (Name "expansion");
       |];
-    );
+      Repeat (
+        Alt [|
+          Token (Name "imm_tok_pat_441cd81");
+          Token (Name "immediate_expansion");
+        |];
+      );
+    ];
   );
   "image_tag",
   Some (
@@ -426,25 +396,6 @@ let children_regexps : (string * Run.exp option) list = [
       Token (Name "immediate_expansion");
     |];
   );
-  "path_with_heredoc",
-  Some (
-    Alt [|
-      Token (Name "heredoc_marker");
-      Seq [
-        Alt [|
-          Token (Name "pat_9873c86");
-          Token (Name "pat_0851d06");
-          Token (Name "expansion");
-        |];
-        Repeat (
-          Alt [|
-            Token (Name "imm_tok_pat_0c7fc22");
-            Token (Name "immediate_expansion");
-          |];
-        );
-      ];
-    |];
-  );
   "path",
   Some (
     Seq [
@@ -456,21 +407,6 @@ let children_regexps : (string * Run.exp option) list = [
       Repeat (
         Alt [|
           Token (Name "imm_tok_pat_0c7fc22");
-          Token (Name "immediate_expansion");
-        |];
-      );
-    ];
-  );
-  "stopsignal_value",
-  Some (
-    Seq [
-      Alt [|
-        Token (Name "pat_441cd81");
-        Token (Name "expansion");
-      |];
-      Repeat (
-        Alt [|
-          Token (Name "imm_tok_pat_441cd81");
           Token (Name "immediate_expansion");
         |];
       );
@@ -491,6 +427,25 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
+  "path_with_heredoc",
+  Some (
+    Alt [|
+      Token (Name "heredoc_marker");
+      Seq [
+        Alt [|
+          Token (Name "pat_9873c86");
+          Token (Name "pat_0851d06");
+          Token (Name "expansion");
+        |];
+        Repeat (
+          Alt [|
+            Token (Name "imm_tok_pat_0c7fc22");
+            Token (Name "immediate_expansion");
+          |];
+        );
+      ];
+    |];
+  );
   "image_digest",
   Some (
     Seq [
@@ -503,24 +458,50 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
-  "healthcheck_instruction",
+  "shell_instruction",
   Some (
     Seq [
-      Token (Name "pat_heal");
+      Token (Name "pat_shell");
+      Token (Name "json_string_array");
+    ];
+  );
+  "cmd_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_cmd");
       Alt [|
-        Token (Name "semgrep_metavariable");
-        Token (Name "semgrep_ellipsis");
-        Token (Literal "NONE");
-        Seq [
-          Repeat (
-            Alt [|
-              Token (Name "semgrep_ellipsis");
-              Token (Name "param");
-            |];
-          );
-          Token (Name "cmd_instruction");
-        ];
+        Token (Name "json_string_array");
+        Token (Name "shell_command");
       |];
+    ];
+  );
+  "entrypoint_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_entr");
+      Alt [|
+        Token (Name "json_string_array");
+        Token (Name "shell_command");
+      |];
+    ];
+  );
+  "run_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_run");
+      Repeat (
+        Alt [|
+          Token (Name "param");
+          Token (Name "mount_param");
+        |];
+      );
+      Alt [|
+        Token (Name "json_string_array");
+        Token (Name "shell_command");
+      |];
+      Repeat (
+        Token (Name "heredoc_block");
+      );
     ];
   );
   "env_value_element",
@@ -534,26 +515,6 @@ let children_regexps : (string * Run.exp option) list = [
         Token (Name "expansion");
       |];
     );
-  );
-  "arg_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_arg");
-      Alt [|
-        Token (Name "semgrep_metavariable");
-        Token (Name "pat_4de4cb9");
-      |];
-      Opt (
-        Seq [
-          Token (Name "imm_tok_eq");
-          Alt [|
-            Token (Name "double_quoted_string");
-            Token (Name "single_quoted_string");
-            Token (Name "unquoted_string");
-          |];
-        ];
-      );
-    ];
   );
   "label_pair",
   Some (
@@ -574,6 +535,26 @@ let children_regexps : (string * Run.exp option) list = [
         |];
       ];
     |];
+  );
+  "arg_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_arg");
+      Alt [|
+        Token (Name "semgrep_metavariable");
+        Token (Name "pat_4de4cb9");
+      |];
+      Opt (
+        Seq [
+          Token (Name "imm_tok_eq");
+          Alt [|
+            Token (Name "double_quoted_string");
+            Token (Name "single_quoted_string");
+            Token (Name "unquoted_string");
+          |];
+        ];
+      );
+    ];
   );
   "env_pair",
   Some (
@@ -605,6 +586,13 @@ let children_regexps : (string * Run.exp option) list = [
       |];
     ];
   );
+  "stopsignal_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_stop");
+      Token (Name "stopsignal_value");
+    ];
+  );
   "user_name_or_group",
   Some (
     Seq [
@@ -622,6 +610,31 @@ let children_regexps : (string * Run.exp option) list = [
     Repeat1 (
       Token (Name "immediate_user_name_or_group_fragment");
     );
+  );
+  "volume_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_volume");
+      Alt [|
+        Token (Name "json_string_array");
+        Seq [
+          Token (Name "path");
+          Repeat (
+            Seq [
+              Token (Name "non_newline_whitespace");
+              Token (Name "path");
+            ];
+          );
+        ];
+      |];
+    ];
+  );
+  "workdir_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_work");
+      Token (Name "path");
+    ];
   );
   "copy_instruction",
   Some (
@@ -667,38 +680,6 @@ let children_regexps : (string * Run.exp option) list = [
       );
     ];
   );
-  "workdir_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_work");
-      Token (Name "path");
-    ];
-  );
-  "volume_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_volume");
-      Alt [|
-        Token (Name "json_string_array");
-        Seq [
-          Token (Name "path");
-          Repeat (
-            Seq [
-              Token (Name "non_newline_whitespace");
-              Token (Name "path");
-            ];
-          );
-        ];
-      |];
-    ];
-  );
-  "stopsignal_instruction",
-  Some (
-    Seq [
-      Token (Name "pat_stop");
-      Token (Name "stopsignal_value");
-    ];
-  );
   "image_spec",
   Some (
     Seq [
@@ -709,6 +690,26 @@ let children_regexps : (string * Run.exp option) list = [
       Opt (
         Token (Name "image_digest");
       );
+    ];
+  );
+  "healthcheck_instruction",
+  Some (
+    Seq [
+      Token (Name "pat_heal");
+      Alt [|
+        Token (Name "semgrep_metavariable");
+        Token (Name "semgrep_ellipsis");
+        Token (Literal "NONE");
+        Seq [
+          Repeat (
+            Alt [|
+              Token (Name "semgrep_ellipsis");
+              Token (Name "param");
+            |];
+          );
+          Token (Name "cmd_instruction");
+        ];
+      |];
     ];
   );
   "env_continuation_value",
@@ -848,17 +849,17 @@ let trans_imm_tok_pat_8713919 ((kind, body) : mt) : CST.imm_tok_pat_8713919 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_4de4cb9 ((kind, body) : mt) : CST.pat_4de4cb9 =
+let trans_pat_4a2f38a ((kind, body) : mt) : CST.pat_4a2f38a =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_stop ((kind, body) : mt) : CST.pat_stop =
+let trans_pat_shell ((kind, body) : mt) : CST.pat_shell =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_main ((kind, body) : mt) : CST.pat_main =
+let trans_pat_label ((kind, body) : mt) : CST.pat_label =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -883,48 +884,7 @@ let trans_comment ((kind, body) : mt) : CST.comment =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_label ((kind, body) : mt) : CST.pat_label =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
 let trans_pat_heal ((kind, body) : mt) : CST.pat_heal =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_run ((kind, body) : mt) : CST.pat_run =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_work ((kind, body) : mt) : CST.pat_work =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-
-let trans_pat_8165e5f ((kind, body) : mt) : CST.pat_8165e5f =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_as ((kind, body) : mt) : CST.pat_as =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_imm_tok_pat_f46f69d ((kind, body) : mt) : CST.imm_tok_pat_f46f69d =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_4a2f38a ((kind, body) : mt) : CST.pat_4a2f38a =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_single_quoted_escape_sequence ((kind, body) : mt) : CST.single_quoted_escape_sequence =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -934,12 +894,43 @@ let trans_pat_from ((kind, body) : mt) : CST.pat_from =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_line_continuation ((kind, body) : mt) : CST.line_continuation =
+let trans_pat_onbu ((kind, body) : mt) : CST.pat_onbu =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_entr ((kind, body) : mt) : CST.pat_entr =
+let trans_pat_volume ((kind, body) : mt) : CST.pat_volume =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+
+let trans_pat_4fd4a56 ((kind, body) : mt) : CST.pat_4fd4a56 =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_add ((kind, body) : mt) : CST.pat_add =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_imm_tok_pat_f46f69d ((kind, body) : mt) : CST.imm_tok_pat_f46f69d =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_441cd81 ((kind, body) : mt) : CST.pat_441cd81 =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_f266d6a ((kind, body) : mt) : CST.pat_f266d6a =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_ea34a52 ((kind, body) : mt) : CST.pat_ea34a52 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -954,37 +945,17 @@ let trans_imm_tok_pat_d2727a0 ((kind, body) : mt) : CST.imm_tok_pat_d2727a0 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_441cd81 ((kind, body) : mt) : CST.pat_441cd81 =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_4fd4a56 ((kind, body) : mt) : CST.pat_4fd4a56 =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
 let trans_pat_2b6adbc ((kind, body) : mt) : CST.pat_2b6adbc =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_heredoc_end ((kind, body) : mt) : CST.heredoc_end =
+let trans_semgrep_metavariable ((kind, body) : mt) : CST.semgrep_metavariable =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_ea34a52 ((kind, body) : mt) : CST.pat_ea34a52 =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_user ((kind, body) : mt) : CST.pat_user =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_imm_tok_colon ((kind, body) : mt) : CST.imm_tok_colon =
+let trans_pat_4de4cb9 ((kind, body) : mt) : CST.pat_4de4cb9 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -994,7 +965,32 @@ let trans_pat_0851d06 ((kind, body) : mt) : CST.pat_0851d06 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_variable ((kind, body) : mt) : CST.variable =
+let trans_line_continuation ((kind, body) : mt) : CST.line_continuation =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_heredoc_end ((kind, body) : mt) : CST.heredoc_end =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_copy ((kind, body) : mt) : CST.pat_copy =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_stop ((kind, body) : mt) : CST.pat_stop =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_imm_tok_colon ((kind, body) : mt) : CST.imm_tok_colon =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_05444c2 ((kind, body) : mt) : CST.pat_05444c2 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1004,17 +1000,12 @@ let trans_imm_tok_pat_f6e1de8 ((kind, body) : mt) : CST.imm_tok_pat_f6e1de8 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_9f6bbb9 ((kind, body) : mt) : CST.pat_9f6bbb9 =
+let trans_single_quoted_escape_sequence ((kind, body) : mt) : CST.single_quoted_escape_sequence =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_f8ab07f ((kind, body) : mt) : CST.pat_f8ab07f =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_heredoc_marker ((kind, body) : mt) : CST.heredoc_marker =
+let trans_pat_9873c86 ((kind, body) : mt) : CST.pat_9873c86 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1024,12 +1015,22 @@ let trans_pat_expose ((kind, body) : mt) : CST.pat_expose =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_onbu ((kind, body) : mt) : CST.pat_onbu =
+let trans_heredoc_marker ((kind, body) : mt) : CST.heredoc_marker =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_json_escape_sequence ((kind, body) : mt) : CST.json_escape_sequence =
+let trans_pat_entr ((kind, body) : mt) : CST.pat_entr =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_main ((kind, body) : mt) : CST.pat_main =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_json_array_open ((kind, body) : mt) : CST.json_array_open =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1039,12 +1040,12 @@ let trans_imm_tok_pat_9a14b5c ((kind, body) : mt) : CST.imm_tok_pat_9a14b5c =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_shell ((kind, body) : mt) : CST.pat_shell =
+let trans_pat_run ((kind, body) : mt) : CST.pat_run =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_b1120d3 ((kind, body) : mt) : CST.pat_b1120d3 =
+let trans_pat_arg ((kind, body) : mt) : CST.pat_arg =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1059,17 +1060,17 @@ let trans_imm_tok_pat_f43f746 ((kind, body) : mt) : CST.imm_tok_pat_f43f746 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_semgrep_metavariable ((kind, body) : mt) : CST.semgrep_metavariable =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_volume ((kind, body) : mt) : CST.pat_volume =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
 let trans_semgrep_ellipsis ((kind, body) : mt) : CST.semgrep_ellipsis =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_variable ((kind, body) : mt) : CST.variable =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_user ((kind, body) : mt) : CST.pat_user =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1084,7 +1085,7 @@ let trans_imm_tok_dollar ((kind, body) : mt) : CST.imm_tok_dollar =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_add ((kind, body) : mt) : CST.pat_add =
+let trans_pat_9f6bbb9 ((kind, body) : mt) : CST.pat_9f6bbb9 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1094,7 +1095,7 @@ let trans_imm_tok_rcurl ((kind, body) : mt) : CST.imm_tok_rcurl =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_9a14b5c ((kind, body) : mt) : CST.pat_9a14b5c =
+let trans_pat_8165e5f ((kind, body) : mt) : CST.pat_8165e5f =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1104,7 +1105,12 @@ let trans_imm_tok_at ((kind, body) : mt) : CST.imm_tok_at =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_05444c2 ((kind, body) : mt) : CST.pat_05444c2 =
+let trans_non_newline_whitespace ((kind, body) : mt) : CST.non_newline_whitespace =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_work ((kind, body) : mt) : CST.pat_work =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1124,47 +1130,12 @@ let trans_imm_tok_pat_441cd81 ((kind, body) : mt) : CST.imm_tok_pat_441cd81 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_non_newline_whitespace ((kind, body) : mt) : CST.non_newline_whitespace =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
 let trans_imm_tok_pat_2b37705 ((kind, body) : mt) : CST.imm_tok_pat_2b37705 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_cmd ((kind, body) : mt) : CST.pat_cmd =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_env ((kind, body) : mt) : CST.pat_env =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_f266d6a ((kind, body) : mt) : CST.pat_f266d6a =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_required_line_continuation ((kind, body) : mt) : CST.required_line_continuation =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_imm_tok_comma ((kind, body) : mt) : CST.imm_tok_comma =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_pat_e0f3805 ((kind, body) : mt) : CST.pat_e0f3805 =
-  match body with
-  | Leaf v -> v
-  | Children _ -> assert false
-
-let trans_imm_tok_mount ((kind, body) : mt) : CST.imm_tok_mount =
+let trans_pat_as ((kind, body) : mt) : CST.pat_as =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1174,7 +1145,42 @@ let trans_pat_eda9032 ((kind, body) : mt) : CST.pat_eda9032 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_copy ((kind, body) : mt) : CST.pat_copy =
+let trans_pat_env ((kind, body) : mt) : CST.pat_env =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_imm_tok_comma ((kind, body) : mt) : CST.imm_tok_comma =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_json_escape_sequence ((kind, body) : mt) : CST.json_escape_sequence =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_cmd ((kind, body) : mt) : CST.pat_cmd =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_imm_tok_mount ((kind, body) : mt) : CST.imm_tok_mount =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_e0f3805 ((kind, body) : mt) : CST.pat_e0f3805 =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_pat_b1120d3 ((kind, body) : mt) : CST.pat_b1120d3 =
+  match body with
+  | Leaf v -> v
+  | Children _ -> assert false
+
+let trans_required_line_continuation ((kind, body) : mt) : CST.required_line_continuation =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1194,7 +1200,7 @@ let trans_imm_tok_eq ((kind, body) : mt) : CST.imm_tok_eq =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_9873c86 ((kind, body) : mt) : CST.pat_9873c86 =
+let trans_pat_7f1e397 ((kind, body) : mt) : CST.pat_7f1e397 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1204,7 +1210,7 @@ let trans_double_quoted_escape_sequence ((kind, body) : mt) : CST.double_quoted_
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_arg ((kind, body) : mt) : CST.pat_arg =
+let trans_pat_a667757 ((kind, body) : mt) : CST.pat_a667757 =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
@@ -1219,23 +1225,10 @@ let trans_imm_tok_pat_0c7fc22 ((kind, body) : mt) : CST.imm_tok_pat_0c7fc22 =
   | Leaf v -> v
   | Children _ -> assert false
 
-let trans_pat_a667757 ((kind, body) : mt) : CST.pat_a667757 =
+let trans_pat_9a14b5c ((kind, body) : mt) : CST.pat_9a14b5c =
   match body with
   | Leaf v -> v
   | Children _ -> assert false
-
-let trans_maintainer_instruction ((kind, body) : mt) : CST.maintainer_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_main (Run.matcher_token v0),
-            trans_pat_4fd4a56 (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
 
 let trans_cross_build_instruction ((kind, body) : mt) : CST.cross_build_instruction =
   match body with
@@ -1250,36 +1243,21 @@ let trans_cross_build_instruction ((kind, body) : mt) : CST.cross_build_instruct
       )
   | Leaf _ -> assert false
 
+
 let trans_env_key ((kind, body) : mt) : CST.env_key =
   match body with
   | Children v ->
       trans_pat_2b6adbc (Run.matcher_token v)
   | Leaf _ -> assert false
 
-let trans_json_string ((kind, body) : mt) : CST.json_string =
+let trans_maintainer_instruction ((kind, body) : mt) : CST.maintainer_instruction =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1; v2] ->
+      | Seq [v0; v1] ->
           (
-            Run.trans_token (Run.matcher_token v0),
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Imm_tok_pat_3a2a380 (
-                      trans_imm_tok_pat_3a2a380 (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Json_esc_seq (
-                      trans_json_escape_sequence (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2)
+            trans_pat_main (Run.matcher_token v0),
+            trans_pat_4fd4a56 (Run.matcher_token v1)
           )
       | _ -> assert false
       )
@@ -1348,6 +1326,34 @@ let trans_expansion_body ((kind, body) : mt) : CST.expansion_body =
       )
   | Leaf _ -> assert false
 
+let trans_json_string ((kind, body) : mt) : CST.json_string =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            Run.trans_token (Run.matcher_token v0),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Imm_tok_pat_3a2a380 (
+                      trans_imm_tok_pat_3a2a380 (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Json_esc_seq (
+                      trans_json_escape_sequence (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            Run.trans_token (Run.matcher_token v2)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
 
 let trans_expose_port ((kind, body) : mt) : CST.expose_port =
   match body with
@@ -1470,8 +1476,8 @@ let trans_shell_fragment ((kind, body) : mt) : CST.shell_fragment =
                 trans_pat_b1120d3 (Run.matcher_token v)
               )
           | Alt (2, v) ->
-              `Pat_f8ab07f (
-                trans_pat_f8ab07f (Run.matcher_token v)
+              `Pat_7f1e397 (
+                trans_pat_7f1e397 (Run.matcher_token v)
               )
           | Alt (3, v) ->
               `Pat_eda9032 (
@@ -1485,26 +1491,6 @@ let trans_shell_fragment ((kind, body) : mt) : CST.shell_fragment =
           )
         )
         v
-  | Leaf _ -> assert false
-
-let trans_array_element ((kind, body) : mt) : CST.array_element =
-  match body with
-  | Children v ->
-      (match v with
-      | Alt (0, v) ->
-          `Json_str (
-            trans_json_string (Run.matcher_token v)
-          )
-      | Alt (1, v) ->
-          `Semg_ellips (
-            trans_semgrep_ellipsis (Run.matcher_token v)
-          )
-      | Alt (2, v) ->
-          `Semg_meta (
-            trans_semgrep_metavariable (Run.matcher_token v)
-          )
-      | _ -> assert false
-      )
   | Leaf _ -> assert false
 
 let trans_expansion ((kind, body) : mt) : CST.expansion =
@@ -1528,6 +1514,26 @@ let trans_imm_expansion ((kind, body) : mt) : CST.imm_expansion =
           (
             trans_imm_tok_dollar (Run.matcher_token v0),
             trans_expansion_body (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_array_element ((kind, body) : mt) : CST.array_element =
+  match body with
+  | Children v ->
+      (match v with
+      | Alt (0, v) ->
+          `Json_str (
+            trans_json_string (Run.matcher_token v)
+          )
+      | Alt (1, v) ->
+          `Semg_ellips (
+            trans_semgrep_ellipsis (Run.matcher_token v)
+          )
+      | Alt (2, v) ->
+          `Semg_meta (
+            trans_semgrep_metavariable (Run.matcher_token v)
           )
       | _ -> assert false
       )
@@ -1594,43 +1600,6 @@ let trans_shell_command ((kind, body) : mt) : CST.shell_command =
       )
   | Leaf _ -> assert false
 
-let trans_json_string_array ((kind, body) : mt) : CST.json_string_array =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            Run.trans_token (Run.matcher_token v0),
-            Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      trans_array_element (Run.matcher_token v0),
-                      Run.repeat
-                        (fun v ->
-                          (match v with
-                          | Seq [v0; v1] ->
-                              (
-                                Run.trans_token (Run.matcher_token v0),
-                                trans_array_element (Run.matcher_token v1)
-                              )
-                          | _ -> assert false
-                          )
-                        )
-                        v1
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-            ,
-            Run.trans_token (Run.matcher_token v2)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 let trans_expose_instruction ((kind, body) : mt) : CST.expose_instruction =
   match body with
   | Children v ->
@@ -1664,106 +1633,65 @@ let trans_immediate_expansion ((kind, body) : mt) : CST.immediate_expansion =
       trans_imm_expansion (Run.matcher_token v)
   | Leaf _ -> assert false
 
-let trans_cmd_instruction ((kind, body) : mt) : CST.cmd_instruction =
+let trans_json_string_array ((kind, body) : mt) : CST.json_string_array =
   match body with
   | Children v ->
       (match v with
-      | Seq [v0; v1] ->
+      | Seq [v0; v1; v2] ->
           (
-            trans_pat_cmd (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Json_str_array (
-                  trans_json_string_array (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Shell_cmd (
-                  trans_shell_command (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_entrypoint_instruction ((kind, body) : mt) : CST.entrypoint_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_entr (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Json_str_array (
-                  trans_json_string_array (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Shell_cmd (
-                  trans_shell_command (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_shell_instruction ((kind, body) : mt) : CST.shell_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_shell (Run.matcher_token v0),
-            trans_json_string_array (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_run_instruction ((kind, body) : mt) : CST.run_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2; v3] ->
-          (
-            trans_pat_run (Run.matcher_token v0),
-            Run.repeat
+            trans_json_array_open (Run.matcher_token v0),
+            Run.opt
               (fun v ->
                 (match v with
-                | Alt (0, v) ->
-                    `Param (
-                      trans_param (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Mount_param (
-                      trans_mount_param (Run.matcher_token v)
+                | Seq [v0; v1] ->
+                    (
+                      trans_array_element (Run.matcher_token v0),
+                      Run.repeat
+                        (fun v ->
+                          (match v with
+                          | Seq [v0; v1] ->
+                              (
+                                Run.trans_token (Run.matcher_token v0),
+                                trans_array_element (Run.matcher_token v1)
+                              )
+                          | _ -> assert false
+                          )
+                        )
+                        v1
                     )
                 | _ -> assert false
                 )
               )
               v1
             ,
-            (match v2 with
-            | Alt (0, v) ->
-                `Json_str_array (
-                  trans_json_string_array (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Shell_cmd (
-                  trans_shell_command (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.repeat
-              (fun v -> trans_heredoc_block (Run.matcher_token v))
-              v3
+            Run.trans_token (Run.matcher_token v2)
           )
       | _ -> assert false
       )
+  | Leaf _ -> assert false
+
+let trans_unquoted_string ((kind, body) : mt) : CST.unquoted_string =
+  match body with
+  | Children v ->
+      Run.repeat1
+        (fun v ->
+          (match v with
+          | Alt (0, v) ->
+              `Imm_tok_pat_9f6bbb9 (
+                trans_imm_tok_pat_9f6bbb9 (Run.matcher_token v)
+              )
+          | Alt (1, v) ->
+              `Imm_tok_bsla (
+                trans_imm_tok_bslashspace (Run.matcher_token v)
+              )
+          | Alt (2, v) ->
+              `Imme_expa (
+                trans_immediate_expansion (Run.matcher_token v)
+              )
+          | _ -> assert false
+          )
+        )
+        v
   | Leaf _ -> assert false
 
 let trans_image_name ((kind, body) : mt) : CST.image_name =
@@ -1841,28 +1769,42 @@ let trans_double_quoted_string ((kind, body) : mt) : CST.double_quoted_string =
       )
   | Leaf _ -> assert false
 
-let trans_unquoted_string ((kind, body) : mt) : CST.unquoted_string =
+let trans_stopsignal_value ((kind, body) : mt) : CST.stopsignal_value =
   match body with
   | Children v ->
-      Run.repeat1
-        (fun v ->
-          (match v with
-          | Alt (0, v) ->
-              `Imm_tok_pat_9f6bbb9 (
-                trans_imm_tok_pat_9f6bbb9 (Run.matcher_token v)
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Pat_441cd81 (
+                  trans_pat_441cd81 (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Expa (
+                  trans_expansion (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Imm_tok_pat_441cd81 (
+                      trans_imm_tok_pat_441cd81 (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Imme_expa (
+                      trans_immediate_expansion (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
               )
-          | Alt (1, v) ->
-              `Imm_tok_bsla (
-                trans_imm_tok_bslashspace (Run.matcher_token v)
-              )
-          | Alt (2, v) ->
-              `Imme_expa (
-                trans_immediate_expansion (Run.matcher_token v)
-              )
-          | _ -> assert false
+              v1
           )
-        )
-        v
+      | _ -> assert false
+      )
   | Leaf _ -> assert false
 
 let trans_image_tag ((kind, body) : mt) : CST.image_tag =
@@ -1903,6 +1845,86 @@ let trans_immediate_user_name_or_group_fragment ((kind, body) : mt) : CST.immedi
       | Alt (1, v) ->
           `Imme_expa (
             trans_immediate_expansion (Run.matcher_token v)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_path ((kind, body) : mt) : CST.path =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Pat_9873c86 (
+                  trans_pat_9873c86 (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Pat_a667757 (
+                  trans_pat_a667757 (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `Expa (
+                  trans_expansion (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Imm_tok_pat_0c7fc22 (
+                      trans_imm_tok_pat_0c7fc22 (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Imme_expa (
+                      trans_immediate_expansion (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_image_alias ((kind, body) : mt) : CST.image_alias =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            (match v0 with
+            | Alt (0, v) ->
+                `Pat_9a14b5c (
+                  trans_pat_9a14b5c (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Expa (
+                  trans_expansion (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Imm_tok_pat_9a14b5c (
+                      trans_imm_tok_pat_9a14b5c (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Imme_expa (
+                      trans_immediate_expansion (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
           )
       | _ -> assert false
       )
@@ -1960,124 +1982,6 @@ let trans_path_with_heredoc ((kind, body) : mt) : CST.path_with_heredoc =
       )
   | Leaf _ -> assert false
 
-let trans_path ((kind, body) : mt) : CST.path =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            (match v0 with
-            | Alt (0, v) ->
-                `Pat_9873c86 (
-                  trans_pat_9873c86 (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Pat_a667757 (
-                  trans_pat_a667757 (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `Expa (
-                  trans_expansion (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Imm_tok_pat_0c7fc22 (
-                      trans_imm_tok_pat_0c7fc22 (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Imme_expa (
-                      trans_immediate_expansion (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_stopsignal_value ((kind, body) : mt) : CST.stopsignal_value =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            (match v0 with
-            | Alt (0, v) ->
-                `Pat_441cd81 (
-                  trans_pat_441cd81 (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Expa (
-                  trans_expansion (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Imm_tok_pat_441cd81 (
-                      trans_imm_tok_pat_441cd81 (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Imme_expa (
-                      trans_immediate_expansion (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_image_alias ((kind, body) : mt) : CST.image_alias =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            (match v0 with
-            | Alt (0, v) ->
-                `Pat_9a14b5c (
-                  trans_pat_9a14b5c (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Expa (
-                  trans_expansion (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.repeat
-              (fun v ->
-                (match v with
-                | Alt (0, v) ->
-                    `Imm_tok_pat_9a14b5c (
-                      trans_imm_tok_pat_9a14b5c (Run.matcher_token v)
-                    )
-                | Alt (1, v) ->
-                    `Imme_expa (
-                      trans_immediate_expansion (Run.matcher_token v)
-                    )
-                | _ -> assert false
-                )
-              )
-              v1
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 let trans_image_digest ((kind, body) : mt) : CST.image_digest =
   match body with
   | Children v ->
@@ -2105,54 +2009,103 @@ let trans_image_digest ((kind, body) : mt) : CST.image_digest =
       )
   | Leaf _ -> assert false
 
-let trans_healthcheck_instruction ((kind, body) : mt) : CST.healthcheck_instruction =
+let trans_shell_instruction ((kind, body) : mt) : CST.shell_instruction =
   match body with
   | Children v ->
       (match v with
       | Seq [v0; v1] ->
           (
-            trans_pat_heal (Run.matcher_token v0),
+            trans_pat_shell (Run.matcher_token v0),
+            trans_json_string_array (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_cmd_instruction ((kind, body) : mt) : CST.cmd_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_cmd (Run.matcher_token v0),
             (match v1 with
             | Alt (0, v) ->
-                `Semg_meta (
-                  trans_semgrep_metavariable (Run.matcher_token v)
+                `Json_str_array (
+                  trans_json_string_array (Run.matcher_token v)
                 )
             | Alt (1, v) ->
-                `Semg_ellips (
-                  trans_semgrep_ellipsis (Run.matcher_token v)
-                )
-            | Alt (2, v) ->
-                `NONE (
-                  Run.trans_token (Run.matcher_token v)
-                )
-            | Alt (3, v) ->
-                `Rep_choice_semg_ellips_cmd_inst (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        Run.repeat
-                          (fun v ->
-                            (match v with
-                            | Alt (0, v) ->
-                                `Semg_ellips (
-                                  trans_semgrep_ellipsis (Run.matcher_token v)
-                                )
-                            | Alt (1, v) ->
-                                `Param (
-                                  trans_param (Run.matcher_token v)
-                                )
-                            | _ -> assert false
-                            )
-                          )
-                          v0
-                        ,
-                        trans_cmd_instruction (Run.matcher_token v1)
-                      )
-                  | _ -> assert false
-                  )
+                `Shell_cmd (
+                  trans_shell_command (Run.matcher_token v)
                 )
             | _ -> assert false
             )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_entrypoint_instruction ((kind, body) : mt) : CST.entrypoint_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_entr (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Json_str_array (
+                  trans_json_string_array (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Shell_cmd (
+                  trans_shell_command (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_run_instruction ((kind, body) : mt) : CST.run_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2; v3] ->
+          (
+            trans_pat_run (Run.matcher_token v0),
+            Run.repeat
+              (fun v ->
+                (match v with
+                | Alt (0, v) ->
+                    `Param (
+                      trans_param (Run.matcher_token v)
+                    )
+                | Alt (1, v) ->
+                    `Mount_param (
+                      trans_mount_param (Run.matcher_token v)
+                    )
+                | _ -> assert false
+                )
+              )
+              v1
+            ,
+            (match v2 with
+            | Alt (0, v) ->
+                `Json_str_array (
+                  trans_json_string_array (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Shell_cmd (
+                  trans_shell_command (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.repeat
+              (fun v -> trans_heredoc_block (Run.matcher_token v))
+              v3
           )
       | _ -> assert false
       )
@@ -2188,56 +2141,6 @@ let trans_env_value_element ((kind, body) : mt) : CST.env_value_element =
           )
         )
         v
-  | Leaf _ -> assert false
-
-let trans_arg_instruction ((kind, body) : mt) : CST.arg_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1; v2] ->
-          (
-            trans_pat_arg (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Semg_meta (
-                  trans_semgrep_metavariable (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Pat_4de4cb9 (
-                  trans_pat_4de4cb9 (Run.matcher_token v)
-                )
-            | _ -> assert false
-            )
-            ,
-            Run.opt
-              (fun v ->
-                (match v with
-                | Seq [v0; v1] ->
-                    (
-                      trans_imm_tok_eq (Run.matcher_token v0),
-                      (match v1 with
-                      | Alt (0, v) ->
-                          `Double_quoted_str (
-                            trans_double_quoted_string (Run.matcher_token v)
-                          )
-                      | Alt (1, v) ->
-                          `Single_quoted_str (
-                            trans_single_quoted_string (Run.matcher_token v)
-                          )
-                      | Alt (2, v) ->
-                          `Unqu_str (
-                            trans_unquoted_string (Run.matcher_token v)
-                          )
-                      | _ -> assert false
-                      )
-                    )
-                | _ -> assert false
-                )
-              )
-              v2
-          )
-      | _ -> assert false
-      )
   | Leaf _ -> assert false
 
 let trans_label_pair ((kind, body) : mt) : CST.label_pair =
@@ -2292,6 +2195,56 @@ let trans_label_pair ((kind, body) : mt) : CST.label_pair =
                 )
             | _ -> assert false
             )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_arg_instruction ((kind, body) : mt) : CST.arg_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1; v2] ->
+          (
+            trans_pat_arg (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Semg_meta (
+                  trans_semgrep_metavariable (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Pat_4de4cb9 (
+                  trans_pat_4de4cb9 (Run.matcher_token v)
+                )
+            | _ -> assert false
+            )
+            ,
+            Run.opt
+              (fun v ->
+                (match v with
+                | Seq [v0; v1] ->
+                    (
+                      trans_imm_tok_eq (Run.matcher_token v0),
+                      (match v1 with
+                      | Alt (0, v) ->
+                          `Double_quoted_str (
+                            trans_double_quoted_string (Run.matcher_token v)
+                          )
+                      | Alt (1, v) ->
+                          `Single_quoted_str (
+                            trans_single_quoted_string (Run.matcher_token v)
+                          )
+                      | Alt (2, v) ->
+                          `Unqu_str (
+                            trans_unquoted_string (Run.matcher_token v)
+                          )
+                      | _ -> assert false
+                      )
+                    )
+                | _ -> assert false
+                )
+              )
+              v2
           )
       | _ -> assert false
       )
@@ -2371,6 +2324,19 @@ let trans_spaced_label_pair ((kind, body) : mt) : CST.spaced_label_pair =
       )
   | Leaf _ -> assert false
 
+let trans_stopsignal_instruction ((kind, body) : mt) : CST.stopsignal_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_stop (Run.matcher_token v0),
+            trans_stopsignal_value (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
 let trans_user_name_or_group ((kind, body) : mt) : CST.user_name_or_group =
   match body with
   | Children v ->
@@ -2407,6 +2373,60 @@ let trans_immediate_user_name_or_group ((kind, body) : mt) : CST.immediate_user_
           trans_immediate_user_name_or_group_fragment (Run.matcher_token v)
         )
         v
+  | Leaf _ -> assert false
+
+let trans_volume_instruction ((kind, body) : mt) : CST.volume_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_volume (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Json_str_array (
+                  trans_json_string_array (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Path_rep_non_nl_whit_path (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        trans_path (Run.matcher_token v0),
+                        Run.repeat
+                          (fun v ->
+                            (match v with
+                            | Seq [v0; v1] ->
+                                (
+                                  trans_non_newline_whitespace (Run.matcher_token v0),
+                                  trans_path (Run.matcher_token v1)
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                          v1
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_workdir_instruction ((kind, body) : mt) : CST.workdir_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_work (Run.matcher_token v0),
+            trans_path (Run.matcher_token v1)
+          )
+      | _ -> assert false
+      )
   | Leaf _ -> assert false
 
 let trans_copy_instruction ((kind, body) : mt) : CST.copy_instruction =
@@ -2499,73 +2519,6 @@ let trans_add_instruction ((kind, body) : mt) : CST.add_instruction =
       )
   | Leaf _ -> assert false
 
-let trans_workdir_instruction ((kind, body) : mt) : CST.workdir_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_work (Run.matcher_token v0),
-            trans_path (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_volume_instruction ((kind, body) : mt) : CST.volume_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_volume (Run.matcher_token v0),
-            (match v1 with
-            | Alt (0, v) ->
-                `Json_str_array (
-                  trans_json_string_array (Run.matcher_token v)
-                )
-            | Alt (1, v) ->
-                `Path_rep_non_nl_whit_path (
-                  (match v with
-                  | Seq [v0; v1] ->
-                      (
-                        trans_path (Run.matcher_token v0),
-                        Run.repeat
-                          (fun v ->
-                            (match v with
-                            | Seq [v0; v1] ->
-                                (
-                                  trans_non_newline_whitespace (Run.matcher_token v0),
-                                  trans_path (Run.matcher_token v1)
-                                )
-                            | _ -> assert false
-                            )
-                          )
-                          v1
-                      )
-                  | _ -> assert false
-                  )
-                )
-            | _ -> assert false
-            )
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
-let trans_stopsignal_instruction ((kind, body) : mt) : CST.stopsignal_instruction =
-  match body with
-  | Children v ->
-      (match v with
-      | Seq [v0; v1] ->
-          (
-            trans_pat_stop (Run.matcher_token v0),
-            trans_stopsignal_value (Run.matcher_token v1)
-          )
-      | _ -> assert false
-      )
-  | Leaf _ -> assert false
-
 let trans_image_spec ((kind, body) : mt) : CST.image_spec =
   match body with
   | Children v ->
@@ -2580,6 +2533,59 @@ let trans_image_spec ((kind, body) : mt) : CST.image_spec =
             Run.opt
               (fun v -> trans_image_digest (Run.matcher_token v))
               v2
+          )
+      | _ -> assert false
+      )
+  | Leaf _ -> assert false
+
+let trans_healthcheck_instruction ((kind, body) : mt) : CST.healthcheck_instruction =
+  match body with
+  | Children v ->
+      (match v with
+      | Seq [v0; v1] ->
+          (
+            trans_pat_heal (Run.matcher_token v0),
+            (match v1 with
+            | Alt (0, v) ->
+                `Semg_meta (
+                  trans_semgrep_metavariable (Run.matcher_token v)
+                )
+            | Alt (1, v) ->
+                `Semg_ellips (
+                  trans_semgrep_ellipsis (Run.matcher_token v)
+                )
+            | Alt (2, v) ->
+                `NONE (
+                  Run.trans_token (Run.matcher_token v)
+                )
+            | Alt (3, v) ->
+                `Rep_choice_semg_ellips_cmd_inst (
+                  (match v with
+                  | Seq [v0; v1] ->
+                      (
+                        Run.repeat
+                          (fun v ->
+                            (match v with
+                            | Alt (0, v) ->
+                                `Semg_ellips (
+                                  trans_semgrep_ellipsis (Run.matcher_token v)
+                                )
+                            | Alt (1, v) ->
+                                `Param (
+                                  trans_param (Run.matcher_token v)
+                                )
+                            | _ -> assert false
+                            )
+                          )
+                          v0
+                        ,
+                        trans_cmd_instruction (Run.matcher_token v1)
+                      )
+                  | _ -> assert false
+                  )
+                )
+            | _ -> assert false
+            )
           )
       | _ -> assert false
       )
